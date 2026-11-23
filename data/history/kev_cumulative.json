@@ -1,32 +1,30 @@
 {
  "about": "Union of every KEV row from every kev_enrichment.py run (sample and listed cohorts), keyed by CVE ID, latest row wins. Readiness rules as in kev_enrichment.json.",
- "updated_utc": "2026-11-16T13:19:36+00:00",
+ "updated_utc": "2026-11-23T12:53:07+00:00",
  "pulls": [
   "2026-11-07",
   "2026-11-08",
   "2026-11-09",
-  "2026-11-16"
+  "2026-11-16",
+  "2026-11-23"
  ],
  "union": {
-  "triage_public_before_kev": 33,
-  "triage_cpe_before_kev": 10,
-  "triage_cpe_only_after_kev": 22,
-  "triage_cpe_within_2h_of_kev": 6,
-  "max_days_public_without_cpe_until_kev": 90,
-  "kev_cves": 47,
-  "with_cpe_now": 46,
-  "within_one_business_day": 44,
+  "triage_public_before_kev": 41,
+  "triage_cpe_before_kev": 11,
+  "triage_cpe_only_after_kev": 30,
+  "triage_cpe_within_2h_of_kev": 11,
+  "max_days_public_without_cpe_until_kev": 374,
+  "kev_cves": 56,
+  "with_cpe_now": 56,
+  "within_one_business_day": 54,
   "overdue_without_cpe": 0,
-  "first_cpe_by_nist": 46,
-  "public_before_kev": 39,
-  "cpe_before_kev_given_public": 16,
-  "cpe_before_triage": 6,
-  "still_without_cpe": [
-   "CVE-2026-123039"
-  ],
+  "first_cpe_by_nist": 56,
+  "public_before_kev": 48,
+  "cpe_before_kev_given_public": 18,
+  "cpe_before_triage": 7,
+  "still_without_cpe": [],
   "status_counts": {
-   "Analyzed": 44,
-   "Undergoing Analysis": 3
+   "Analyzed": 56
   }
  },
  "rows": {
@@ -45,7 +43,7 @@
    "cpe_before_kev": true,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 0,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-104935": {
    "cve_id": "CVE-2026-104935",
@@ -198,28 +196,28 @@
    "cpe_before_kev": false,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 0,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-109618": {
    "cve_id": "CVE-2026-109618",
-   "in_sample": true,
+   "in_sample": false,
    "published": "2026-10-21",
-   "nvd_status": "Undergoing Analysis",
+   "nvd_status": "Analyzed",
    "kev_date_added": "2026-10-26",
    "kev_event": "2026-10-27T01:00:00.503",
    "first_cpe": "2026-10-21",
    "first_cpe_time": "2026-10-21T17:00:59.953",
    "first_cpe_source": "nvd@nist.gov",
-   "history_events": 22,
+   "history_events": 26,
    "public_before_kev": true,
    "cpe_before_kev": true,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 0,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-109619": {
    "cve_id": "CVE-2026-109619",
-   "in_sample": true,
+   "in_sample": false,
    "published": "2026-10-21",
    "nvd_status": "Analyzed",
    "kev_date_added": "2026-10-26",
@@ -227,16 +225,16 @@
    "first_cpe": "2026-10-21",
    "first_cpe_time": "2026-10-21T17:01:03.930",
    "first_cpe_source": "nvd@nist.gov",
-   "history_events": 24,
+   "history_events": 27,
    "public_before_kev": true,
    "cpe_before_kev": true,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 0,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-111497": {
    "cve_id": "CVE-2026-111497",
-   "in_sample": true,
+   "in_sample": false,
    "published": "2026-10-22",
    "nvd_status": "Analyzed",
    "kev_date_added": "2026-10-27",
@@ -244,12 +242,12 @@
    "first_cpe": "2026-10-28",
    "first_cpe_time": "2026-10-28T17:47:31.370",
    "first_cpe_source": "nvd@nist.gov",
-   "history_events": 26,
+   "history_events": 27,
    "public_before_kev": true,
    "cpe_before_kev": false,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 1,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-114625": {
    "cve_id": "CVE-2026-114625",
@@ -283,7 +281,7 @@
    "cpe_before_kev": false,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 1,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-119977": {
    "cve_id": "CVE-2026-119977",
@@ -300,7 +298,7 @@
    "cpe_before_kev": false,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 1,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-118527": {
    "cve_id": "CVE-2026-118527",
@@ -317,7 +315,7 @@
    "cpe_before_kev": false,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 0,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-19868": {
    "cve_id": "CVE-2026-19868",
@@ -334,7 +332,7 @@
    "cpe_before_kev": false,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 1,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2015-3306": {
    "cve_id": "CVE-2015-3306",
@@ -436,7 +434,7 @@
    "cpe_before_kev": true,
    "cpe_before_triage": true,
    "business_days_kev_to_cpe": 0,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2025-61624": {
    "cve_id": "CVE-2025-61624",
@@ -521,7 +519,7 @@
    "cpe_before_kev": false,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 1,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-46300": {
    "cve_id": "CVE-2026-46300",
@@ -538,7 +536,7 @@
    "cpe_before_kev": true,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 0,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-48356": {
    "cve_id": "CVE-2026-48356",
@@ -555,7 +553,7 @@
    "cpe_before_kev": true,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 0,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-96652": {
    "cve_id": "CVE-2026-96652",
@@ -640,7 +638,7 @@
    "cpe_before_kev": false,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 2,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-116606": {
    "cve_id": "CVE-2026-116606",
@@ -652,12 +650,12 @@
    "first_cpe": "2026-11-12",
    "first_cpe_time": "2026-11-12T11:34:22.650",
    "first_cpe_source": "nvd@nist.gov",
-   "history_events": 7,
+   "history_events": 8,
    "public_before_kev": true,
    "cpe_before_kev": false,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 2,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-102895": {
    "cve_id": "CVE-2026-102895",
@@ -674,7 +672,7 @@
    "cpe_before_kev": false,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 0,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-123158": {
    "cve_id": "CVE-2026-123158",
@@ -691,7 +689,7 @@
    "cpe_before_kev": false,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 0,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-116779": {
    "cve_id": "CVE-2026-116779",
@@ -708,7 +706,7 @@
    "cpe_before_kev": false,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 0,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-123218": {
    "cve_id": "CVE-2026-123218",
@@ -725,7 +723,7 @@
    "cpe_before_kev": false,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 1,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-114713": {
    "cve_id": "CVE-2026-114713",
@@ -742,7 +740,7 @@
    "cpe_before_kev": false,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 1,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-125350": {
    "cve_id": "CVE-2026-125350",
@@ -759,7 +757,7 @@
    "cpe_before_kev": false,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 0,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-124194": {
    "cve_id": "CVE-2026-124194",
@@ -776,22 +774,24 @@
    "cpe_before_kev": false,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 0,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-123039": {
    "cve_id": "CVE-2026-123039",
    "in_sample": true,
    "published": "2026-11-12",
-   "nvd_status": "Undergoing Analysis",
+   "nvd_status": "Analyzed",
    "kev_date_added": "2026-11-13",
    "kev_event": "2026-11-13T20:00:00.387",
-   "first_cpe": null,
-   "first_cpe_time": null,
-   "first_cpe_source": null,
-   "history_events": 6,
+   "first_cpe": "2026-11-16",
+   "first_cpe_time": "2026-11-16T16:55:09.243",
+   "first_cpe_source": "nvd@nist.gov",
+   "history_events": 7,
    "public_before_kev": true,
-   "business_days_without_cpe": 1,
-   "pull": "2026-11-16"
+   "cpe_before_kev": false,
+   "cpe_before_triage": false,
+   "business_days_kev_to_cpe": 1,
+   "pull": "2026-11-23"
   },
   "CVE-2026-111793": {
    "cve_id": "CVE-2026-111793",
@@ -808,24 +808,177 @@
    "cpe_before_kev": false,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 0,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
   },
   "CVE-2026-20320": {
    "cve_id": "CVE-2026-20320",
    "in_sample": false,
    "published": "2026-08-19",
-   "nvd_status": "Undergoing Analysis",
+   "nvd_status": "Analyzed",
    "kev_date_added": "2026-11-10",
    "kev_event": "2026-11-10T20:00:00.623",
    "first_cpe": "2026-11-10",
    "first_cpe_time": "2026-11-10T21:31:51.953",
    "first_cpe_source": "nvd@nist.gov",
-   "history_events": 8,
+   "history_events": 9,
    "public_before_kev": true,
    "cpe_before_kev": false,
    "cpe_before_triage": false,
    "business_days_kev_to_cpe": 0,
-   "pull": "2026-11-16"
+   "pull": "2026-11-23"
+  },
+  "CVE-2026-115731": {
+   "cve_id": "CVE-2026-115731",
+   "in_sample": true,
+   "published": "2026-11-03",
+   "nvd_status": "Analyzed",
+   "kev_date_added": "2026-11-17",
+   "kev_event": "2026-11-17T20:00:00.490",
+   "first_cpe": "2026-11-17",
+   "first_cpe_time": "2026-11-17T20:06:44.430",
+   "first_cpe_source": "nvd@nist.gov",
+   "history_events": 6,
+   "public_before_kev": true,
+   "cpe_before_kev": false,
+   "cpe_before_triage": false,
+   "business_days_kev_to_cpe": 0,
+   "pull": "2026-11-23"
+  },
+  "CVE-2026-90436": {
+   "cve_id": "CVE-2026-90436",
+   "in_sample": true,
+   "published": "2026-11-06",
+   "nvd_status": "Analyzed",
+   "kev_date_added": "2026-11-18",
+   "kev_event": "2026-11-18T23:00:00.457",
+   "first_cpe": "2026-11-19",
+   "first_cpe_time": "2026-11-19T14:33:21.617",
+   "first_cpe_source": "nvd@nist.gov",
+   "history_events": 8,
+   "public_before_kev": true,
+   "cpe_before_kev": false,
+   "cpe_before_triage": false,
+   "business_days_kev_to_cpe": 1,
+   "pull": "2026-11-23"
+  },
+  "CVE-2026-129448": {
+   "cve_id": "CVE-2026-129448",
+   "in_sample": true,
+   "published": "2026-11-17",
+   "nvd_status": "Analyzed",
+   "kev_date_added": "2026-11-20",
+   "kev_event": "2026-11-20T20:00:00.660",
+   "first_cpe": "2026-11-20",
+   "first_cpe_time": "2026-11-20T20:25:11.360",
+   "first_cpe_source": "nvd@nist.gov",
+   "history_events": 7,
+   "public_before_kev": true,
+   "cpe_before_kev": false,
+   "cpe_before_triage": false,
+   "business_days_kev_to_cpe": 0,
+   "pull": "2026-11-23"
+  },
+  "CVE-2026-123890": {
+   "cve_id": "CVE-2026-123890",
+   "in_sample": true,
+   "published": "2026-11-19",
+   "nvd_status": "Analyzed",
+   "kev_date_added": "2026-11-20",
+   "kev_event": "2026-11-20T20:00:00.660",
+   "first_cpe": "2026-11-20",
+   "first_cpe_time": "2026-11-20T20:52:33.710",
+   "first_cpe_source": "nvd@nist.gov",
+   "history_events": 7,
+   "public_before_kev": true,
+   "cpe_before_kev": false,
+   "cpe_before_triage": false,
+   "business_days_kev_to_cpe": 0,
+   "pull": "2026-11-23"
+  },
+  "CVE-2024-10441": {
+   "cve_id": "CVE-2024-10441",
+   "in_sample": false,
+   "published": "2025-03-19",
+   "nvd_status": "Analyzed",
+   "kev_date_added": "2026-11-18",
+   "kev_event": "2026-11-18T23:00:00.457",
+   "first_cpe": "2025-11-17",
+   "first_cpe_time": "2025-11-17T13:43:41.140",
+   "first_cpe_source": "nvd@nist.gov",
+   "history_events": 13,
+   "public_before_kev": true,
+   "cpe_before_kev": true,
+   "cpe_before_triage": true,
+   "business_days_kev_to_cpe": 0,
+   "pull": "2026-11-23"
+  },
+  "CVE-2025-42884": {
+   "cve_id": "CVE-2025-42884",
+   "in_sample": false,
+   "published": "2025-11-11",
+   "nvd_status": "Analyzed",
+   "kev_date_added": "2026-11-20",
+   "kev_event": "2026-11-20T20:00:00.660",
+   "first_cpe": "2026-11-20",
+   "first_cpe_time": "2026-11-20T20:24:56.593",
+   "first_cpe_source": "nvd@nist.gov",
+   "history_events": 9,
+   "public_before_kev": true,
+   "cpe_before_kev": false,
+   "cpe_before_triage": false,
+   "business_days_kev_to_cpe": 0,
+   "pull": "2026-11-23"
+  },
+  "CVE-2026-40217": {
+   "cve_id": "CVE-2026-40217",
+   "in_sample": false,
+   "published": "2026-04-10",
+   "nvd_status": "Analyzed",
+   "kev_date_added": "2026-11-18",
+   "kev_event": "2026-11-18T23:00:00.457",
+   "first_cpe": "2026-04-27",
+   "first_cpe_time": "2026-04-27T23:00:47.880",
+   "first_cpe_source": "nvd@nist.gov",
+   "history_events": 14,
+   "public_before_kev": true,
+   "cpe_before_kev": true,
+   "cpe_before_triage": false,
+   "business_days_kev_to_cpe": 0,
+   "pull": "2026-11-23"
+  },
+  "CVE-2026-76466": {
+   "cve_id": "CVE-2026-76466",
+   "in_sample": false,
+   "published": "2026-10-21",
+   "nvd_status": "Analyzed",
+   "kev_date_added": "2026-11-20",
+   "kev_event": "2026-11-20T20:00:00.660",
+   "first_cpe": "2026-11-20",
+   "first_cpe_time": "2026-11-20T20:27:15.120",
+   "first_cpe_source": "nvd@nist.gov",
+   "history_events": 7,
+   "public_before_kev": true,
+   "cpe_before_kev": false,
+   "cpe_before_triage": false,
+   "business_days_kev_to_cpe": 0,
+   "pull": "2026-11-23"
+  },
+  "CVE-2026-90817": {
+   "cve_id": "CVE-2026-90817",
+   "in_sample": false,
+   "published": "2026-09-20",
+   "nvd_status": "Analyzed",
+   "kev_date_added": "2026-11-18",
+   "kev_event": "2026-11-18T23:00:00.457",
+   "first_cpe": "2026-11-19",
+   "first_cpe_time": "2026-11-19T14:57:48.420",
+   "first_cpe_source": "nvd@nist.gov",
+   "history_events": 7,
+   "public_before_kev": true,
+   "cpe_before_kev": false,
+   "cpe_before_triage": false,
+   "business_days_kev_to_cpe": 1,
+   "pull": "2026-11-23"
   }
  }
 }

@@ -20,7 +20,7 @@
     <div>
       <p class="product">NVD Watch <span>· Weekly scorecard of the U.S. vulnerability warning system</span></p>
       <h1>Most new vulnerabilities reach defenders without scanner-matchable product data</h1>
-      <p class="meta">Week ending November 16, 2026 · CVEs published October 17, 2026 to November 16, 2026 · Data pulled 2026-11-16 13:07 UTC</p>
+      <p class="meta">Week ending November 23, 2026 · CVEs published October 24, 2026 to November 23, 2026 · Data pulled 2026-11-23 12:52 UTC</p>
     </div>
     <div class="actions">
       <button class="btn primary" id="copy-citation" type="button" aria-describedby="cite">
@@ -61,27 +61,27 @@
       <p>Since April 15, 2026, NIST fully enriches only CVEs that are in CISA's Known Exploited Vulnerabilities catalog, in federal software, or in software deemed critical under Executive Order 14028. Everything else waits, most of it under the status "Not Scheduled."</p>
       <p>Enrichment is what attaches a CPE record to a CVE. Without it, vulnerability scanners cannot tell an organization that it is affected. State and local governments, hospitals, and small businesses depend on this free data because they cannot buy a commercial substitute.</p>
       <p>NIST asked the public what metrics should track the NVD's success (RFI question 7(e), August 2026). This page is a working answer, rebuilt weekly from the NVD's own API.</p>
-      <p class="source">Computed from NVD API 2.0, the CISA KEV feed, and the FIRST EPSS API. 16,744 records, 643 Rejected excluded. Method and data: <a href="data/summary.json">summary.json</a>.</p>
+      <p class="source">Computed from NVD API 2.0, the CISA KEV feed, and the FIRST EPSS API. 16,728 records, 543 Rejected excluded. Method and data: <a href="data/summary.json">summary.json</a>.</p>
       <p class="source">This measures NIST, not the CVE flood. For CVE volume see <a href="https://cve.icu">CVE.ICU</a>, for how exploitability matures after disclosure see <a href="https://cvefloodline.org">CVE Floodline</a>, and for CNA record quality see <a href="https://cnascorecard.org">CNA Scorecard</a>, all by RogoLabs.</p>
     </div>
     <div>
       <h2 id="h-found">What we found</h2>
       <div class="finding" id="m-cpe">
-        <p class="figure">17.1%</p>
+        <p class="figure">15.3%</p>
         <p class="what">of new CVEs carry scanner-matchable product data (CPE)
-          <small>2,758 of 16,101 CVEs published October 17, 2026 to November 16, 2026. CPE exists only on records NIST has enriched.</small>
+          <small>2,476 of 16,185 CVEs published October 24, 2026 to November 23, 2026. CPE exists only on records NIST has enriched.</small>
         </p>
       </div>
       <ul class="findings">
         <li><b>Even after CISA confirms an attack, NIST sometimes misses its own goal.</b>
           <table class="data kev-pair">
-            <caption class="sr-only">CVEs CISA added to KEV, October 17, 2026 to November 16, 2026</caption>
+            <caption class="sr-only">CVEs CISA added to KEV, October 24, 2026 to November 23, 2026</caption>
             <tbody>
-              <tr><th scope="row">Had CPE before the KEV listing (readiness)</th><td class="num"><b>9 of 28</b></td></tr>
-              <tr><th scope="row">Had CPE within one business day after it (NIST's goal)</th><td class="num"><b>30 of 32 resolved, 1 pending</b></td></tr>
+              <tr><th scope="row">Had CPE before the KEV listing (readiness)</th><td class="num"><b>6 of 28</b></td></tr>
+              <tr><th scope="row">Had CPE within one business day after it (NIST's goal)</th><td class="num"><b>32 of 34</b></td></tr>
             </tbody>
           </table>
-          The groups differ: readiness counts only CVEs that were already public, and not enriched before the April triage, when CISA listed them. CVE-2026-123039 (listed November 13, 2026) has no CPE yet. Among CVEs not in KEV, 17.0% have CPE. By our count, the median lag from CVE publication to a KEV listing was 4 days in 2023, 7 in 2024, 10 in 2025, and 8 so far in 2026.</li>
+          The groups differ: readiness counts only CVEs that were already public, and not enriched before the April triage, when CISA listed them. Among CVEs not in KEV, 15.2% have CPE. By our count, the median lag from CVE publication to a KEV listing was 4 days in 2023, 7 in 2024, 10 in 2025, and 8 so far in 2026.</li>
         <li><b>The fix is small next to NIST's capacity.</b> A published rule to re-check CVEs without CPE when their EPSS score reaches 5% would re-queue 443 set-aside CVEs once, then 11 to 36 a month (our count, November 7, 2026): at most 0.7% of the roughly 5,000 CVEs a month NIST has processed at its peak. For scale: that is a fraction of the routine re-scoring NIST stopped in April 2026, which the Commerce Inspector General valued at about $400,000 a year.</li>
       </ul>
       <h2 id="h-rec" style="margin-top:30px">What we recommend</h2>
@@ -99,20 +99,20 @@
 <section class="section" id="gap" aria-labelledby="h-gap">
   <div class="wrap">
     <h2 id="h-gap"><span class="n">1</span>The gap</h2>
-    <p class="lede">Product data, not severity scores, is what the NVD no longer supplies for most CVEs. 94.3% of new CVEs already carry a severity score: the CNA that published the record scored 75.2%, CISA's Vulnrichment program supplies most of the rest, and NIST itself scored 2.4%. But CPE, the standardized identifier scanners match on, exists on 17.1%.</p>
+    <p class="lede">Product data, not severity scores, is what the NVD no longer supplies for most CVEs. 96.4% of new CVEs already carry a severity score: the CNA that published the record scored 79.2%, CISA's Vulnrichment program supplies most of the rest, and NIST itself scored 2.3%. But CPE, the standardized identifier scanners match on, exists on 15.3%.</p>
     <div class="two">
       <div>
         <table class="data stack" id="t-status">
-          <caption>New CVEs by NVD status, October 17, 2026 to November 16, 2026</caption>
+          <caption>New CVEs by NVD status, October 24, 2026 to November 23, 2026</caption>
           <thead><tr><th scope="col">Status</th><th scope="col" class="num">CVEs</th><th scope="col" class="num">Share</th><th scope="col" class="num">With CPE</th><th scope="col" class="num">CNA names a product</th></tr></thead>
           <tbody>
-<tr><th scope="row">Not Scheduled <span class="api">API: Deferred</span></th><td class="num" data-label="CVEs">5,992</td><td class="num" data-label="Share">37.2%</td><td class="num" data-label="With CPE">0.0%</td><td class="num" data-label="CNA names a product">86.2%</td></tr>
-<tr><th scope="row">Awaiting Enrichment <span class="api">API: Awaiting Analysis</span></th><td class="num" data-label="CVEs">4,977</td><td class="num" data-label="Share">30.9%</td><td class="num" data-label="With CPE">0.0%</td><td class="num" data-label="CNA names a product">95.1%</td></tr>
-<tr><th scope="row">Enriched <span class="api">API: Analyzed</span></th><td class="num" data-label="CVEs">2,064</td><td class="num" data-label="Share">12.8%</td><td class="num" data-label="With CPE">100.0%</td><td class="num" data-label="CNA names a product">100.0%</td></tr>
-<tr><th scope="row">Received <span class="api">API: Received</span></th><td class="num" data-label="CVEs">1,279</td><td class="num" data-label="Share">7.9%</td><td class="num" data-label="With CPE">0.0%</td><td class="num" data-label="CNA names a product">96.7%</td></tr>
-<tr><th scope="row">Undergoing Enrichment <span class="api">API: Undergoing Analysis</span></th><td class="num" data-label="CVEs">1,099</td><td class="num" data-label="Share">6.8%</td><td class="num" data-label="With CPE">0.4%</td><td class="num" data-label="CNA names a product">100.0%</td></tr>
-<tr><th scope="row">Modified After Enrichment <span class="api">API: Modified</span></th><td class="num" data-label="CVEs">690</td><td class="num" data-label="Share">4.3%</td><td class="num" data-label="With CPE">100.0%</td><td class="num" data-label="CNA names a product">100.0%</td></tr>
-            <tr class="total"><th scope="row">All, excluding Rejected</th><td class="num" data-label="CVEs">16,101</td><td class="num" data-label="Share">100%</td><td class="num" data-label="With CPE">17.1%</td><td class="num" data-label="CNA names a product">93.1%</td></tr>
+<tr><th scope="row">Not Scheduled <span class="api">API: Deferred</span></th><td class="num" data-label="CVEs">6,028</td><td class="num" data-label="Share">37.2%</td><td class="num" data-label="With CPE">0.0%</td><td class="num" data-label="CNA names a product">87.8%</td></tr>
+<tr><th scope="row">Awaiting Enrichment <span class="api">API: Awaiting Analysis</span></th><td class="num" data-label="CVEs">4,151</td><td class="num" data-label="Share">25.6%</td><td class="num" data-label="With CPE">0.0%</td><td class="num" data-label="CNA names a product">95.2%</td></tr>
+<tr><th scope="row">Received <span class="api">API: Received</span></th><td class="num" data-label="CVEs">2,909</td><td class="num" data-label="Share">18.0%</td><td class="num" data-label="With CPE">0.0%</td><td class="num" data-label="CNA names a product">96.9%</td></tr>
+<tr><th scope="row">Enriched <span class="api">API: Analyzed</span></th><td class="num" data-label="CVEs">2,223</td><td class="num" data-label="Share">13.7%</td><td class="num" data-label="With CPE">100.0%</td><td class="num" data-label="CNA names a product">100.0%</td></tr>
+<tr><th scope="row">Undergoing Enrichment <span class="api">API: Undergoing Analysis</span></th><td class="num" data-label="CVEs">624</td><td class="num" data-label="Share">3.9%</td><td class="num" data-label="With CPE">0.5%</td><td class="num" data-label="CNA names a product">100.0%</td></tr>
+<tr><th scope="row">Modified After Enrichment <span class="api">API: Modified</span></th><td class="num" data-label="CVEs">250</td><td class="num" data-label="Share">1.5%</td><td class="num" data-label="With CPE">100.0%</td><td class="num" data-label="CNA names a product">100.0%</td></tr>
+            <tr class="total"><th scope="row">All, excluding Rejected</th><td class="num" data-label="CVEs">16,185</td><td class="num" data-label="Share">100%</td><td class="num" data-label="With CPE">15.3%</td><td class="num" data-label="CNA names a product">93.7%</td></tr>
 
           </tbody>
           <tfoot><tr><td colspan="5">Status labels are NIST's display names; the API value is shown beneath each. "CNA names a product" means the CNA's own record gives a real vendor and product name in free text, which is not a CPE identifier. "No open package advisory": no advisory in any package ecosystem that OSV aggregates (GitHub, PyPI, npm, Go, Debian, Ubuntu, Red Hat and others) lists the CVE, so neither CPE nor a package name lets a scanner match it.</td></tr></tfoot>
@@ -120,10 +120,10 @@
       </div>
       <div>
         <h3>What the status table says</h3>
-        <p><b>37.2% of new CVEs are Not Scheduled</b> (5,992 this window): NIST does not plan to enrich them. Another 30.9% are Awaiting Enrichment. None of these has CPE.</p>
-        <p><b>The gap is standardized identifiers, not product information.</b> CNAs name a real vendor and product for 93.1% of new CVEs. 76.0% of CVEs have that free-text product data and no CPE, so scanners that match on CPE still miss them.</p>
+        <p><b>37.2% of new CVEs are Not Scheduled</b> (6,028 this window): NIST does not plan to enrich them. Another 25.6% are Awaiting Enrichment. None of these has CPE.</p>
+        <p><b>The gap is standardized identifiers, not product information.</b> CNAs name a real vendor and product for 93.7% of new CVEs. 78.4% of CVEs have that free-text product data and no CPE, so scanners that match on CPE still miss them.</p>
         
-        <p><b>Time to enrichment, when it happens:</b> for the 2,064 CVEs enriched in this window, the median was 7.1 days after publication and the 90th percentile 15.9 days. <span class="note">Crude measure: last-modified minus published, counted only for CVEs already enriched, so slow cases are under-counted.</span></p>
+        <p><b>Time to enrichment, when it happens:</b> for the 2,223 CVEs enriched in this window, the median was 5.9 days after publication and the 90th percentile 10.6 days. <span class="note">Crude measure: last-modified minus published, counted only for CVEs already enriched, so slow cases are under-counted.</span></p>
         <h3>How this differs from the figures in circulation</h3>
         <p>Published coverage estimates range from about 50% (Volerion, April to June 2026) to 8.4% (Cyber Strategy Institute, Q3 2026) because each uses a different definition and window. Ours counts the share of non-rejected CVEs published in the last 30 days whose NVD record has a CPE configuration, and the definition does not change.</p>
         <p>Coverage also rises as CVEs age: of the CVEs published April 15 to June 15, 2026, 57% had CPE by November 7. A 30-day window shows what defenders have while a vulnerability is new, which is when they need it.</p>
@@ -142,7 +142,7 @@
         <figure class="chart">
           <svg viewBox="0 0 560 190" role="img" aria-labelledby="chart-title chart-desc">
             <title id="chart-title">Median CVE-to-KEV lag by year</title>
-            <desc id="chart-desc">2023: 4 days. 2024: 7 days. 2025: 10 days. 2026 to November 13: 8 days. Computed by NVD Watch from the CISA KEV feed and NVD publication dates.</desc>
+            <desc id="chart-desc">2023: 4 days. 2024: 7 days. 2025: 10 days. 2026 to November 20: 8 days. Computed by NVD Watch from the CISA KEV feed and NVD publication dates.</desc>
             <g class="lbl">
               <text x="0" y="36">2023</text><text x="0" y="74">2024</text><text x="0" y="112">2025</text><text x="0" y="150">2026</text>
             </g>
@@ -152,13 +152,13 @@
             <rect class="bar" x="60" y="96" width="300" height="24"/><text class="val" x="368" y="113">10 days</text>
             <rect class="bar" x="60" y="134" width="240" height="24"/><text class="val" x="308" y="151">8 days</text>
           </svg>
-          <figcaption class="note">KEV listings by year added, CVEs published 2022 or later; calendar days from NVD publication to KEV <code>dateAdded</code>. 2026 is through November 13. Computed by <code>scripts/kev_lag.py</code>. Barracuda's July 2026 analysis of the same population reports a steeper rise, 6 to 14 days (vendor analysis).</figcaption>
+          <figcaption class="note">KEV listings by year added, CVEs published 2022 or later; calendar days from NVD publication to KEV <code>dateAdded</code>. 2026 is through November 20. Computed by <code>scripts/kev_lag.py</code>. Barracuda's July 2026 analysis of the same population reports a steeper rise, 6 to 14 days (vendor analysis).</figcaption>
         </figure>
-        <p><b>In this window:</b> 18 CVEs published October 17, 2026 to November 16, 2026 are in KEV; the median lag from NVD publication to listing was 3.5 days (n = 18). Short windows catch only the fastest listings, so this understates the lag.</p>
-        <p><b>Did defenders have CPE when they needed it?</b> We define "when they needed it" as before CISA confirmed exploitation, and score two things separately. <b>Readiness:</b> of the 28 CVEs added to KEV in this window that were already public (and not enriched before the April 2026 triage), 9 had CPE before the listing. Another 18 got it only afterward, 4 of them within two hours of NVD logging the listing; one had been public for 90 days. The remaining 1 has no CPE yet. Whether NIST starts work at the listing or releases work it had prepared, NVD users did not see CPE for these until CISA acted. <span class="note">Of the 33 additions, 4 were listed on or before the day NVD published them, and 1 had CPE from before the triage; both groups are left out of readiness.</span> <b>The goal:</b> once listed, 30 of the 32 with CPE so far had it within one business day (1 still pending), every first CPE record from NIST. 2 took longer than one business day.</p>
+        <p><b>In this window:</b> 18 CVEs published October 24, 2026 to November 23, 2026 are in KEV; the median lag from NVD publication to listing was 3 days (n = 18). Short windows catch only the fastest listings, so this understates the lag.</p>
+        <p><b>Did defenders have CPE when they needed it?</b> We define "when they needed it" as before CISA confirmed exploitation, and score two things separately. <b>Readiness:</b> of the 28 CVEs added to KEV in this window that were already public (and not enriched before the April 2026 triage), 6 had CPE before the listing. The other 22 got it only afterward, 8 of them within two hours of NVD logging the listing; one had been public for 374 days. Whether NIST starts work at the listing or releases work it had prepared, NVD users did not see CPE for these until CISA acted. <span class="note">Of the 34 additions, 4 were listed on or before the day NVD published them, and 2 had CPE from before the triage; both groups are left out of readiness.</span> <b>The goal:</b> once listed, 32 of 34 had CPE within one business day, every first CPE record from NIST. 2 took longer than one business day.</p>
         <p class="note">Method: the first event in the NVD CVE Change History API that adds a "CPE Configuration" (for CVEs that NIST analysed before the history recorded details, the "Initial Analysis" event). Readiness compares that event with the history event that records the KEV listing, by timestamp. The goal clock starts at the later of KEV <code>dateAdded</code> and NVD publication. Weekdays only, no holiday calendar. A listed CVE with no CPE counts as a miss once more than one business day has passed. Data: <a href="data/kev_enrichment.json">kev_enrichment.json</a>.</p>
         <p>KEV is also narrow: VulnCheck counted 884 CVEs exploited in the wild in 2025, while CISA added 245 to KEV (vendor figure).</p>
-        <p><b>Old flaws are still being exploited.</b> Of the 297 CVEs CISA added to KEV in 2026 through November 13, 2026, 30 (10.1%) had been published four or more years before the listing (2023: 9.6%; 2024: 11.3%; 2025: 14.3%). <span class="note">CVE age, not code age: see Definitions. Data: <a href="data/kev_lag.json">kev_lag.json</a>.</span></p>
+        <p><b>Old flaws are still being exploited.</b> Of the 306 CVEs CISA added to KEV in 2026 through November 20, 2026, 30 (9.8%) had been published four or more years before the listing (2023: 9.6%; 2024: 11.3%; 2025: 14.3%). <span class="note">CVE age, not code age: see Definitions. Data: <a href="data/kev_lag.json">kev_lag.json</a>.</span></p>
       </div>
       <div>
         <h3>Worked example: PHP2Shell</h3>
@@ -171,9 +171,9 @@
         <p>PHP is federally used software, so NIST enriched it without waiting for KEV: the priority rules worked here. What the case shows is the KEV signal itself, nine days after the first attempt. For software outside NIST's priorities, that listing is when CPE work begins.</p>
         <p class="note">Sources: NVD change history; CISA KEV; Recorded Future; BleepingComputer and The Register, October 27, 2026. Dates are the published reporting dates, not first-occurrence estimates.</p>
         <h3>Where EPSS fits</h3>
-        <p>EPSS, FIRST's daily exploitation-probability score, led KEV in only 19% of cases, but by about 201 days when it did (Barracuda). It is not an intake screen for brand-new CVEs: in this window only 2 CVEs without CPE and outside KEV scored 0.10 or higher (6 at 0.05; 355 at 0.01), and 183 had no score yet. It is a re-check trigger for the stock of CVEs that were set aside.</p>
+        <p>EPSS, FIRST's daily exploitation-probability score, led KEV in only 19% of cases, but by about 201 days when it did (Barracuda). It is not an intake screen for brand-new CVEs: in this window only 10 CVEs without CPE and outside KEV scored 0.10 or higher (16 at 0.05; 398 at 0.01), and 180 had no score yet. It is a re-check trigger for the stock of CVEs that were set aside.</p>
         <p><b>The kind of CVE the rule would catch:</b> CVE-2026-59774, published October 14, 2026, lets an unauthenticated attacker read server files through Gitea's Org-mode renderer and, in some configurations, chain that into running commands on the server (CNA description). Gitea is self-hosted code-hosting software. NIST does not publish which tier it assigned, but the record is Not Scheduled, with no CPE, although the CNA names the product and affected versions in free text. On November 7 its EPSS score was 0.28. It is not in KEV; we have not checked other exploitation sources. Under the rule it would be re-queued now; today nothing brings it back.</p>
-        <p>The score matures after disclosure. CVE Floodline (RogoLabs) re-scores each day's CVEs against the dated EPSS archive: of 31,202 CVEs old enough to have a day-30 score, 3 had crossed 10% on their disclosure day, 8 by day 7, and 28 by day 30 (data as of November 15, 2026). A low day-one score is provisional, not safe, which is why the trigger has to keep re-checking.</p>
+        <p>The score matures after disclosure. CVE Floodline (RogoLabs) re-scores each day's CVEs against the dated EPSS archive: of 31,474 CVEs old enough to have a day-30 score, 3 had crossed 10% on their disclosure day, 10 by day 7, and 31 by day 30 (data as of November 22, 2026). A low day-one score is provisional, not safe, which is why the trigger has to keep re-checking.</p>
       </div>
     </div>
   </div>
@@ -186,7 +186,7 @@
     <div class="two">
       <div>
         <h3>The rule</h3>
-        <p>Move any CVE without CPE (Not Scheduled, Awaiting Enrichment, or still Received) into the KEV queue, under NIST's existing one-business-day goal, when the maximum of its EPSS score, its KEV status, and its LEV estimate (NIST's own composite, CSWP 41) crosses a published threshold, when CISA's SSVC decision marks exploitation as proof-of-concept or active, or when credible third-party exploitation evidence arrives. Publish the threshold. Publish every re-queue and its time to enrichment. Moving a CVE from Not Scheduled to the back of the Awaiting queue would not be enough: 30.9% of new CVEs already wait there with no CPE.</p>
+        <p>Move any CVE without CPE (Not Scheduled, Awaiting Enrichment, or still Received) into the KEV queue, under NIST's existing one-business-day goal, when the maximum of its EPSS score, its KEV status, and its LEV estimate (NIST's own composite, CSWP 41) crosses a published threshold, when CISA's SSVC decision marks exploitation as proof-of-concept or active, or when credible third-party exploitation evidence arrives. Publish the threshold. Publish every re-queue and its time to enrichment. Moving a CVE from Not Scheduled to the back of the Awaiting queue would not be enough: 25.6% of new CVEs already wait there with no CPE.</p>
         <p>NIST already designed the composite; FedRAMP's 2026 rules already use KEV. The rule adds nothing that does not exist, except the commitment to apply it and to say so.</p>
         <h3>What it would cost</h3>
         <p>No per-CVE enrichment cost has been published, so the estimate below is arithmetic on stated inputs. The volume input is measured, not assumed: we counted it from the whole NVD stock on November 7, 2026. Of the 76,217 CVEs without CPE in Not Scheduled, Awaiting Enrichment or Received, none in KEV, 443 already score EPSS 5% or higher: a one-time load. After that, 11 to 36 a month crossed 5% before they had CPE, in four 30-day windows from July 10, 2026 to November 6, 2026 (NVD change history included). 28 of the 86 that were still without CPE had been published more than 90 days before crossing. The default below is the highest month. The count leaves out the LEV, SSVC and third-party triggers, which would add to it, and covers five months under one EPSS model (v5, from June 15, 2026).</p>
@@ -261,10 +261,10 @@
       <div>
         <h3>Five quarterly metrics</h3>
         <ol class="metrics">
-          <li id="metric-1"><div><b>Pre-KEV readiness</b>Of the CVEs added to KEV in the quarter that were public before listing, the share that already had CPE before the listing, reported at 1 or more and at 7 or more days public. This is the "when defenders need it" test; it is scored apart from metric 4. This window: 9 of 28 at 1 or more days.</div></li>
+          <li id="metric-1"><div><b>Pre-KEV readiness</b>Of the CVEs added to KEV in the quarter that were public before listing, the share that already had CPE before the listing, reported at 1 or more and at 7 or more days public. This is the "when defenders need it" test; it is scored apart from metric 4. This window: 6 of 28 at 1 or more days.</div></li>
           <li id="metric-2"><div><b>CPE coverage by publication month</b>Share of CVEs with CPE (any source, and NIST-sourced) for each publication-month cohort, re-measured every quarter, by observable tier: KEV status and NVD status. Following each cohort as it ages separates a slow queue from CVEs that stay unenriched. Rejected CVEs excluded. NIST does not publish which CVEs it placed in the federal or EO 14028 tiers, so no outsider can report by those tiers until it does.</div></li>
           <li id="metric-3"><div><b>Time to enrichment</b>Median and 90th percentile days from CVE publication to first CPE, by the same observable tiers. Measured from the NVD change history, not last-modified.</div></li>
-          <li id="metric-4"><div><b>KEV enrichment compliance</b>Share of KEV-listed CVEs enriched within NIST's one-business-day goal, timed from the NVD change history. CVEs added to KEV this window: 30 of 32 resolved, 1 pending.</div></li>
+          <li id="metric-4"><div><b>KEV enrichment compliance</b>Share of KEV-listed CVEs enriched within NIST's one-business-day goal, timed from the NVD change history. CVEs added to KEV this window: 32 of 34.</div></li>
           <li id="metric-5"><div><b>Re-queues and their hit rate</b>CVEs re-queued under the rule per month, by trigger; their time to enrichment after re-queue; and how many later reach KEV or show exploitation. The hit rate is how NIST tunes the threshold, or retires it.</div></li>
         </ol>
       </div>
@@ -319,7 +319,7 @@
     </ol>
     <div class="cite" id="cite">
       <h3>How to cite this page</h3>
-      <p id="citation-text">Davis, William K. "NVD Watch: weekly scorecard of the U.S. vulnerability warning system," week ending November 16, 2026. Share of new CVEs with CPE: 17.1% (16,101 CVEs published October 17, 2026 to November 16, 2026, Rejected excluded). Computed from NVD API 2.0, CISA KEV, and FIRST EPSS; data pulled 2026-11-16 13:07 UTC. Available at <a href="https://daviswk.github.io/nvd-watch/">https://daviswk.github.io/nvd-watch/</a>.</p>
+      <p id="citation-text">Davis, William K. "NVD Watch: weekly scorecard of the U.S. vulnerability warning system," week ending November 23, 2026. Share of new CVEs with CPE: 15.3% (16,185 CVEs published October 24, 2026 to November 23, 2026, Rejected excluded). Computed from NVD API 2.0, CISA KEV, and FIRST EPSS; data pulled 2026-11-23 12:52 UTC. Available at <a href="https://daviswk.github.io/nvd-watch/">https://daviswk.github.io/nvd-watch/</a>.</p>
     </div>
   </div>
 </section>
@@ -330,7 +330,7 @@
   <div class="wrap">
     <p>NVD Watch is Will Davis's AI-Augmented Policy Project for Intro to Tech Policy at the Pardee RAND Graduate School. It is independent of NIST, CISA, and GAO.</p>
     <p>Built with Claude Code. Every number on this page is produced by <code>scripts/fetch_sample.py</code> and rendered by <code>scripts/build_site.py</code>; the AI collaboration log records where the model was wrong and how claims were checked.</p>
-    <p>Rebuilt 2026-11-16. © 2026 William K. Davis.</p>
+    <p>Rebuilt 2026-11-23. © 2026 William K. Davis.</p>
   </div>
 </footer>
 
