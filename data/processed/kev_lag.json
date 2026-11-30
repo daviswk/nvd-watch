@@ -1,9 +1,9 @@
 {
-  "kev_catalog_version": "2026.11.20",
-  "kev_total": 1790,
-  "missing_from_nvd": 0,
+  "kev_catalog_version": "2026.11.27",
+  "kev_total": 1808,
+  "missing_from_nvd": 2,
   "rule": "KEV dateAdded minus NVD published (calendar days); CVEs published 2022+; by year added",
-  "through": "2026-11-20",
+  "through": "2026-11-27",
   "by_year": {
     "2023": {
       "median_days": 4.0,
@@ -19,7 +19,7 @@
     },
     "2026": {
       "median_days": 8.0,
-      "n": 278
+      "n": 294
     }
   },
   "legacy_rule": "KEV additions per year (any publication year) whose NVD publication came 4+ years (1,461 days) before dateAdded",
@@ -40,9 +40,9 @@
       "pct": 14.3
     },
     "2026": {
-      "n": 306,
+      "n": 322,
       "published_4y_before": 30,
-      "pct": 9.8
+      "pct": 9.3
     }
   }
 }
