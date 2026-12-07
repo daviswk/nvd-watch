@@ -1,119 +1,119 @@
 {
-  "cves_in_window": 16326,
-  "rejected": 523,
-  "cves_live": 15803,
-  "pct_with_cpe": 14.1,
-  "with_cpe_live": 2304,
-  "pct_with_cpe_live": 14.6,
-  "pct_with_nist_cvss": 1.4,
-  "pct_with_nist_cvss_live": 1.4,
-  "pct_with_any_cvss": 92.7,
-  "pct_with_any_cvss_live": 95.7,
-  "pct_with_cna_cvss_live": 82.8,
-  "pct_with_cwe": 92.0,
-  "pct_cna_names_product_live": 94.8,
-  "pct_cna_product_but_no_cpe_live": 80.2,
-  "in_kev": 28,
-  "in_kev_with_cpe": 28,
+  "cves_in_window": 19115,
+  "rejected": 317,
+  "cves_live": 18798,
+  "pct_with_cpe": 11.4,
+  "with_cpe_live": 2183,
+  "pct_with_cpe_live": 11.6,
+  "pct_with_nist_cvss": 1.0,
+  "pct_with_nist_cvss_live": 1.0,
+  "pct_with_any_cvss": 84.8,
+  "pct_with_any_cvss_live": 86.2,
+  "pct_with_cna_cvss_live": 77.4,
+  "pct_with_cwe": 82.8,
+  "pct_cna_names_product_live": 96.3,
+  "pct_cna_product_but_no_cpe_live": 84.7,
+  "in_kev": 25,
+  "in_kev_with_cpe": 25,
   "pct_cpe_if_in_kev": 100.0,
-  "pct_cpe_if_not_in_kev": 14.4,
-  "epss_ge_0_10_without_cpe": 13,
-  "epss_ge_0_50_without_cpe": 1,
+  "pct_cpe_if_not_in_kev": 11.5,
+  "epss_ge_0_10_without_cpe": 14,
+  "epss_ge_0_50_without_cpe": 2,
   "epss_without_cpe_not_kev": {
-    "ge_0.01": 569,
-    "ge_0.05": 23,
-    "ge_0.10": 13,
-    "ge_0.50": 1,
-    "unscored": 285
+    "ge_0.01": 680,
+    "ge_0.05": 22,
+    "ge_0.10": 14,
+    "ge_0.50": 2,
+    "unscored": 624
   },
   "time_to_enrichment": {
-    "n": 2252,
-    "median_days": 5.9,
-    "p90_days": 14.0,
+    "n": 2158,
+    "median_days": 8.9,
+    "p90_days": 21.9,
     "caveat": "lastModified minus published for Enriched CVEs only; right-censored by the window and inflated by later edits."
   },
   "status_counts": {
-    "Deferred": 5836,
-    "Awaiting Analysis": 4438,
-    "Received": 2909,
-    "Analyzed": 2252,
-    "Rejected": 523,
-    "Undergoing Analysis": 317,
-    "Modified": 51
+    "Deferred": 6877,
+    "Received": 4681,
+    "Awaiting Analysis": 4434,
+    "Analyzed": 2158,
+    "Undergoing Analysis": 624,
+    "Rejected": 317,
+    "Modified": 24
   },
   "statuses": [
     {
       "api_status": "Deferred",
       "label": "Not Scheduled",
-      "count": 5836,
-      "pct_of_live": 36.9,
+      "count": 6877,
+      "pct_of_live": 36.6,
       "pct_with_cpe": 0.0,
-      "pct_cna_names_product": 90.3
-    },
-    {
-      "api_status": "Awaiting Analysis",
-      "label": "Awaiting Enrichment",
-      "count": 4438,
-      "pct_of_live": 28.1,
-      "pct_with_cpe": 0.0,
-      "pct_cna_names_product": 95.5
+      "pct_cna_names_product": 93.5
     },
     {
       "api_status": "Received",
       "label": "Received",
-      "count": 2909,
-      "pct_of_live": 18.4,
+      "count": 4681,
+      "pct_of_live": 24.9,
       "pct_with_cpe": 0.0,
-      "pct_cna_names_product": 98.0
+      "pct_cna_names_product": 99.1
+    },
+    {
+      "api_status": "Awaiting Analysis",
+      "label": "Awaiting Enrichment",
+      "count": 4434,
+      "pct_of_live": 23.6,
+      "pct_with_cpe": 0.0,
+      "pct_cna_names_product": 95.6
     },
     {
       "api_status": "Analyzed",
       "label": "Enriched",
-      "count": 2252,
-      "pct_of_live": 14.3,
+      "count": 2158,
+      "pct_of_live": 11.5,
       "pct_with_cpe": 100.0,
       "pct_cna_names_product": 100.0
     },
     {
       "api_status": "Undergoing Analysis",
       "label": "Undergoing Enrichment",
-      "count": 317,
-      "pct_of_live": 2.0,
-      "pct_with_cpe": 0.3,
-      "pct_cna_names_product": 100.0
+      "count": 624,
+      "pct_of_live": 3.3,
+      "pct_with_cpe": 0.2,
+      "pct_cna_names_product": 97.8
     },
     {
       "api_status": "Modified",
       "label": "Modified After Enrichment",
-      "count": 51,
-      "pct_of_live": 0.3,
+      "count": 24,
+      "pct_of_live": 0.1,
       "pct_with_cpe": 100.0,
       "pct_cna_names_product": 100.0
     }
   ],
   "floodline": {
     "source": "CVE Floodline, RogoLabs (cvefloodline.org), Apache-2.0; data from the FIRST EPSS archive, CISA KEV, and cvelistV5",
-    "generated": "2026-11-29T19:39:08Z",
+    "generated": "2026-12-06T19:35:33Z",
     "window": [
-      "2026-08-29",
-      "2026-11-26"
+      "2026-09-05",
+      "2026-12-03"
     ],
     "epss_model_version": "v2026.06.15",
     "cohorts_with_30d_score": 63,
-    "cves_with_30d_score": 32222,
-    "cross10_day0": 2,
-    "cross10_day7": 9,
-    "cross10_day30": 29,
-    "cross50_day30": 15,
-    "share_cross10_day30_pct": 0.09,
-    "share_cross50_day30_pct": 0.047,
-    "mean_net_cves_per_day": 519.6,
-    "kev_in_window": 85,
+    "cves_with_30d_score": 32730,
+    "cross10_day0": 3,
+    "cross10_day7": 11,
+    "cross10_day30": 35,
+    "cross50_day30": 19,
+    "share_cross10_day30_pct": 0.107,
+    "share_cross50_day30_pct": 0.058,
+    "mean_net_cves_per_day": 548.7,
+    "kev_in_window": 89,
     "note": "Crossings count EPSS strictly above the threshold on the dated file at day+30; a point-in-time count that includes CVEs already with CPE and excludes the older unenriched stock, so it is rough and biased both ways, not a lower bound (see docs/research/notes/open_items_recheck_volume.md)."
   },
   "window_utc": [
-    "2026-10-31T12:51:45.867591+00:00",
-    "2026-11-30T12:51:45.867591+00:00"
+    "2026-11-07T12:51:20.428648+00:00",
+    "2026-12-07T12:51:20.428648+00:00"
   ],
-  "pulled_at_utc": "2026-11-30T12:53:11.228877+00:00"
+  "pulled_at_utc": "2026-12-07T12:52:28.950344+00:00"
 }
