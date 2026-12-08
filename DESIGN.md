@@ -144,6 +144,8 @@ NVD Watch is a government-report highlights page rendered for the web: a single 
 
 The material is white report stock. One deep teal ink does all the colour work: it fills the band, sets the finding numerals, draws the rule under highlight headings, colours links and the chart bars, and fills checked controls and text selection. Body text is near-black, secondary text is a dark grey, and structure is carried entirely by hairline rules in a warm grey and 2px rules in the text colour. There are no cards, tiles, shadows, gradients, or rounded corners. Density is that of a well-set report: a 68ch measure, generous section padding, and tables that sit flush to the left column edge.
 
+Since Dec 7, 2026 the site opens on the story page (see Story page, under Components); this report is one click away at `scorecard.html`.
+
 The page refuses two things by contract and by build: the KPI-tile dashboard and the dark cyber console. No dark scheme exists (`color-scheme: light`); no alarm colours exist; the one warm hue on the page (`focus`) is reserved for focus rings and never appears as text or fill.
 
 **Key Characteristics:**
@@ -279,8 +281,8 @@ Inline SVG, max 560px, sans. Bars fill teal, value labels bold teal 14px, year l
 
 **The 2D Rule (scorecard).** The scorecard's figures stay flat SVG. 3D figures were prototyped twice (in-section studio, isometric, and hero-model figures; then a vendor flow graph, an every-CVE scatter, and a clay vendor city) and rejected by Will on Nov 7, 2026. The record is on branch `prototype/scorecard-figures`. 3D belongs on the story page only.
 
-### Story page (`story.html`)
-A companion scroll story, not part of the report: one point per CVE in the window sorting into status towers, then the KEV and re-queue rings. It keeps the paper (`paper-2` background), the serif/sans pairing, and teal emphasis, but uses a brighter dot teal (#0e7c99) so 17,000 small points read as teal at screen size. Linked from the band ("The data in 3D") and links back; without JavaScript it shows a link to the scorecard.
+### Story page (`index.html`, the front page)
+The site's front page since Dec 7, 2026 (chosen from four options, kept in `design/mockups/front-page/`). **Answer first:** the first screen states the finding as the page's one display figure (the CPE share, counting up once over 1.2 s), the re-check rule and its cost under a 2px teal rule, and two buttons (Read the scorecard, filled; Policy brief, outline). Behind the copy, one point per CVE in the window; scrolling sorts them into status towers, pulls the KEV-listed CVEs into a ring, lifts the monthly re-queues out of Not Scheduled, and returns to the towers under a closing "Who should act" screen (NIST and Congress as ruled rows, the three metrics as a numbered ruled list). A fixed chapter rail on the left (numbered squares; the current one filled teal, its name shown) tracks the four chapters and links to them; it hides under 900px. It keeps the paper (`paper-2` background), the serif/sans pairing, and teal emphasis, but uses a brighter dot teal (#0e7c99) so 18,000 small points read as teal at screen size. The header carries the brand and links to the scorecard (`scorecard.html`) and the brief; the scorecard band's "The data in 3D" button links back. Without JavaScript it shows a link to the scorecard; without WebGL, a notice and the full text. `story.html` redirects old links. Motion is listed in a budget comment at the top of `story.js`; reduced motion removes easing, drift, pulse and the count-up.
 
 ### Notice and citation block
 - **Notice:** sans 0.9rem on `ink-tint`, padded 10px by the gutter, no margin; `role="status"`. Prints white with a 1pt grey border.

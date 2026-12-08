@@ -52,14 +52,14 @@ Written Nov 7, 2026 at the end of the first Claude Code session (Claude Fable 5.
 ./.venv/Scripts/python.exe scripts/fetch_sample.py --days 30     # full pull (~3 min with API key)
 ./.venv/Scripts/python.exe scripts/fetch_sample.py --from-raw    # reprocess data/raw/nvd_sample.json without hitting the NVD API
 ./.venv/Scripts/python.exe scripts/kev_enrichment.py            # NVD change history for every CVE added to KEV in the window (~70 calls); required by the build
-./.venv/Scripts/python.exe scripts/build_site.py                 # renders site/index.html from site/template.html + summary.json
+./.venv/Scripts/python.exe scripts/build_site.py                 # renders site/scorecard.html from site/template.html + summary.json
 ./.venv/Scripts/python.exe scripts/check_kev_cases.py            # KEV rules and sentences on a fixture, no network
 ./.venv/Scripts/python.exe scripts/check_cost_model.py           # Python and browser cost strings agree (needs Node)
 ./.venv/Scripts/python.exe -m http.server 8765 --directory site  # local preview (or preview_start name "site" via .claude/launch.json)
 ```
 
 - `.env` at the project root holds `NVD_API_KEY=...` and `SITE_URL=https://daviswk.github.io/nvd-watch/`. Both scripts read it. **Never print it; never append to it with `>>` (see §6).**
-- **Edit `site/template.html`, never `site/index.html`.** The build overwrites index.html. `{{tokens}}` are filled by `build_site.py`; the build exits if a token has no value, so the page never ships a placeholder.
+- **Edit `site/template.html`, never `site/scorecard.html`.** The build overwrites scorecard.html. (Since Dec 7 the front page, `site/index.html`, is the hand-written 3D story, not a build output.) `{{tokens}}` are filled by `build_site.py`; the build exits if a token has no value, so the page never ships a placeholder.
 - After any change to the template, CSS, or JS: rebuild, then `git add site/ && git commit && git push`. Pages redeploys in about a minute; check at https://github.com/daviswk/nvd-watch/actions.
 - No `gh` CLI on this machine. Read Actions status through the public API: `https://api.github.com/repos/daviswk/nvd-watch/actions/runs`.
 
@@ -102,7 +102,7 @@ Open since Nov 9 (items 1–3 here come before the older list, which keeps its n
 
 The older list:
 
-1. **Write the brief** from `docs/brief-outline.md`. Three pages. Every number must match `site/index.html` **as of a named pull date** (the page now changes weekly: write "as of Nov N" and take every figure from that pull's `summary.json` and `kev_enrichment.json` in `data/history/YYYY-MM-DD/`, not from memory or from older sections of `data-notes.md`). Cost box uses the measured figures at EPSS ≥ 0.05, with 0.10 beside it (443 once and 11–36 a month; 303 once and 11–28 a month; `recheck_measured.json`). Export PDF; link it from the band button in `site/template.html`; rebuild; push.
+1. **Write the brief** from `docs/brief-outline.md`. Three pages. Every number must match `site/scorecard.html` **as of a named pull date** (the page now changes weekly: write "as of Nov N" and take every figure from that pull's `summary.json` and `kev_enrichment.json` in `data/history/YYYY-MM-DD/`, not from memory or from older sections of `data-notes.md`). Cost box uses the measured figures at EPSS ≥ 0.05, with 0.10 beside it (443 once and 11–36 a month; 303 once and 11–28 a month; `recheck_measured.json`). Export PDF; link it from the band button in `site/template.html`; rebuild; push.
 2. ~~Weekly rebuild action~~: done. First run Nov 8 (manual): all steps passed; bot commit `b80cd47`; live page identical to the committed build. Window moved Oct 8 – Nov 7 → Oct 9 – Nov 8: coverage 22.6% → 22.3% (3,795 of 17,035); KEV cohort 35 → 30 (the 5 dropped were all listed Oct 8, old CVEs with pre-triage CPE); readiness unchanged at 10 of 23; KEV goal 29 of 30 (1 pending). The section 1 orphan row dropped off as designed. First scheduled run Nov 9 (12:52 UTC): window Oct 10 – Nov 9, coverage 22.1% (3,745 of 16,919), the same 30 KEV listings, readiness 10 of 23, goal 29 of 30 (1 pending). Not run weekly: `osv_orphans.py`, `recheck_volume.py`, `check_cost_model.py`, `check_kev_cases.py`. After each Monday run, `git pull` before working locally, and run `scripts/stability.py`.
 3. ~~Multi-year KEV lag~~: done. `scripts/kev_lag.py` → `kev_lag.json`; the section 2 chart shows our 4 → 7 → 10 → 9, with Barracuda cited for comparison.
 4. ~~Backlog-based re-check estimate~~: done (`recheck_measured.json`, on the page). Still unmeasured: whether EPSS (v5, not v4) ranks unenriched CVEs worse; keep it flagged.
@@ -132,9 +132,9 @@ Things to leave alone: the detector findings on `.impeccable/decision/*.html` (s
 ## 7. How this session verified things (keep doing this)
 
 - Every page number traces to `summary.json`; `build_site.py` cross-checks the counted CPE total against the CSV and exits on disagreement.
-- The Nov 9 audit loop, worth repeating before the brief is submitted: rebuild from committed data and diff `site/index.html` against the committed copy (it must be identical); recount a pull from `data/raw/nvd_sample.json` with code that does not import the pipeline; recount the KEV statistics from the rows in each `data/history/` folder. Then run `check_kev_cases.py` and `check_cost_model.py`.
+- The Nov 9 audit loop, worth repeating before the brief is submitted: rebuild from committed data and diff `site/scorecard.html` against the committed copy (it must be identical); recount a pull from `data/raw/nvd_sample.json` with code that does not import the pipeline; recount the KEV statistics from the rows in each `data/history/` folder. Then run `check_kev_cases.py` and `check_cost_model.py`.
 - Spot-check data with a separate script before trusting a summary (status shares, KEV rows, EPSS coverage, weekly volume).
 - Screenshots at 1440 and 390 via Playwright, plus print and dark emulation; exercise the simulator and copy button by script; check `document.documentElement.scrollWidth <= innerWidth` at 390.
-- Run `impeccable detect --json site/index.html site/styles.css site/app.js` after UI edits; triage advisories, suppress only with a stated reason.
+- Run `impeccable detect --json site/scorecard.html site/styles.css site/app.js` after UI edits; triage advisories, suppress only with a stated reason.
 - For any UI change beyond a tweak, the Impeccable flow is: read the surface brief's direction contract, read `reference/craft-floor.md`, build, capture, spawn `impeccable-finish-reviewer`, act on its disposition, then `impeccable-documenter` if the system changed.
 - Log every AI mistake in `docs/ai-collaboration-log.md` as it happens, with how it was caught.

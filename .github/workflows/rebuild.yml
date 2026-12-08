@@ -1,5 +1,5 @@
 # Weekly data rebuild: pulls NVD + KEV + EPSS, re-measures KEV enrichment and the KEV lag,
-# rebuilds site/index.html, commits the changed data, and deploys Pages.
+# rebuilds site/scorecard.html, commits the changed data, and deploys Pages.
 #
 # Setup (once): Settings → Secrets and variables → Actions → New repository secret
 #   NVD_API_KEY = <your key>
@@ -72,7 +72,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/processed/summary.json data/processed/kev_enrichment.json data/processed/kev_lag.json \
-                  data/history site/index.html site/data
+                  data/history site/scorecard.html site/data
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

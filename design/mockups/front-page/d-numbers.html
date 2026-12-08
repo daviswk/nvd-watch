@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVD Watch · Numbers first (mockup D)</title>
+<meta name="description" content="Mockup D: the NVD Watch front page as numbers first. The finding, the exploited-CVE readiness test and the cost of the re-check rule on the first screen; a one-square-per-CVE chart, the KEV lag and a small cost estimate below.">
+<meta name="author" content="William K. Davis">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d4e5f'/%3E%3Crect x='6' y='22' width='20' height='3' fill='%23fff'/%3E%3Crect x='6' y='8' width='9' height='3' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: light;
+    --ink: #1d4e5f; --ink-deep: #153a47; --dot: #0e7c99; --nocpe: #cdc5b8; --faded: #e2ddd3;
+    --text: #1f2328; --text-2: #4a4f55; --rule: #d8d2c8; --rule-strong: #1f2328;
+    --paper: #ffffff; --paper-2: #f7f5f1; --focus: #b8471b;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+    --gutter: 24px; --max: 1120px; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--paper); color: var(--text); font: 400 1.0625rem/1.55 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+  a { color: var(--ink); text-underline-offset: 2px; }
+  a:hover { color: var(--ink-deep); text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  ::selection { background: var(--ink); color: #fff; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .note { font: 400 0.85rem/1.45 var(--sans); color: var(--text-2); }
+  b.t { color: var(--ink); }
+
+  /* header */
+  .top { border-bottom: 1px solid var(--rule); font-family: var(--sans); }
+  .top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 16px; padding-bottom: 14px; flex-wrap: wrap; }
+  .brand { font-weight: 800; font-size: 1rem; color: var(--ink); text-decoration: none; }
+  .brand span { font-weight: 400; color: var(--text-2); }
+  .top nav { display: flex; gap: 22px; font-size: 0.9rem; font-weight: 700; }
+  .top nav a { text-decoration: none; border-bottom: 2px solid transparent; padding-bottom: 2px; }
+  .top nav a:hover { border-bottom-color: var(--ink); }
+
+  /* first screen */
+  .hero .wrap { min-height: calc(100svh - 56px); display: flex; flex-direction: column; justify-content: center; padding-top: 40px; padding-bottom: 40px; }
+  .kicker { font: 700 0.9rem var(--sans); color: var(--text-2); margin: 0 0 18px; }
+  .finding { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 32px; align-items: baseline; padding-bottom: 26px; border-bottom: 2px solid var(--ink); }
+  .figure { font: 600 clamp(4.5rem, 13vw, 9.5rem)/0.9 var(--serif); letter-spacing: -0.03em; color: var(--ink); margin: 0; display: grid; }
+  .figure > span:not(.sr-only) { grid-area: 1 / 1; }
+  .figure .ghost { visibility: hidden; }
+  .what { font: 400 clamp(1.25rem, 2.4vw, 1.7rem)/1.3 var(--serif); margin: 0; max-width: 26ch; text-wrap: balance; }
+  .what small { display: block; margin-top: 10px; font: 400 0.85rem/1.45 var(--sans); color: var(--text-2); max-width: 52ch; }
+  .rows { list-style: none; margin: 0; padding: 0; max-width: 72ch; }
+  .rows li { padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 1.15rem; line-height: 1.45; }
+  .rows li b:first-child { font: 700 0.9rem var(--sans); color: var(--ink); display: block; margin-bottom: 4px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font: 700 0.9rem var(--sans); letter-spacing: 0.01em; padding: 11px 16px; border: 2px solid var(--ink); text-decoration: none; }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn.primary:hover { background: var(--ink-deep); border-color: var(--ink-deep); color: #fff; }
+  .btn.outline { background: transparent; color: var(--ink); }
+  .btn.outline:hover { background: #e6eef1; }
+  .more { margin: 30px 0 0; font: 400 0.85rem var(--sans); color: var(--text-2); }
+
+  /* scrolly: steps left, pinned chart right */
+  .scrolly { border-top: 1px solid var(--rule); background: var(--paper-2); }
+  .scrolly .wrap { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); column-gap: 48px; }
+  .steps { padding: 12vh 0 30vh; }
+  .step { min-height: 88vh; display: flex; align-items: center; }
+  .step:first-child { min-height: 70vh; }
+  .step .copy { border-top: 2px solid var(--rule-strong); padding-top: 14px; }
+  .step.is-active .copy { border-top-color: var(--ink); }
+  .step h2, .sec h2 { font: 700 1.6rem/1.2 var(--sans); letter-spacing: -0.01em; color: var(--ink); margin: 0 0 12px; }
+  .step h2 .n, .sec h2 .n { color: var(--text-2); font-weight: 400; margin-right: 0.35em; }
+  .step p { margin: 0 0 12px; }
+  .step .note { margin-top: 14px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; padding: 0; list-style: none; font: 700 0.8rem var(--sans); color: var(--text-2); }
+  .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
+  .chart-pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 28px 0; }
+  .chart-pin figure { margin: 0; }
+  .units { position: relative; width: 100%; height: min(72vh, 620px); }
+  .units canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .units .lbl { position: absolute; font: 400 0.75rem/1.25 var(--sans); color: var(--text-2); white-space: nowrap; pointer-events: none; background: var(--paper-2); padding-right: 6px; }
+  .units .lbl b { display: block; font-size: 0.85rem; color: var(--text); }
+  .units .lbl::before { content: ""; position: absolute; left: var(--tx, 0); top: calc(-1 * var(--th, 8px)); height: calc(var(--th, 8px) - 2px); border-left: 1px solid var(--rule-strong); }
+  .chart-pin figcaption { margin-top: 10px; }
+
+  /* report sections below */
+  .sec { border-top: 1px solid var(--rule); padding: 56px 0 48px; }
+  .sec .lede { font-size: 1.2rem; line-height: 1.4; max-width: 68ch; margin: 0 0 24px; }
+  .sec p { max-width: 68ch; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 56px; }
+  h3 { font: 700 1.05rem var(--sans); margin: 0 0 10px; }
+  .lag svg { width: 100%; max-width: 560px; height: auto; display: block; font-family: var(--sans); }
+  .lag .bar { fill: var(--ink); }
+  .lag .val { fill: var(--ink); font-weight: 700; font-size: 14px; }
+  .lag .yr { fill: var(--text); font-size: 13px; }
+  .lag .axis { stroke: var(--rule-strong); stroke-width: 1; }
+  .lag figure { margin: 0; }
+  .lag figcaption { margin-top: 8px; max-width: 560px; }
+
+  .sim { border-top: 2px solid var(--rule-strong); padding-top: 16px; max-width: 760px; }
+  .sim .controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 32px; align-items: end; }
+  .sim label, .sim legend { font: 700 0.9rem var(--sans); display: block; margin-bottom: 6px; padding: 0; }
+  .sim fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .range-row { display: flex; align-items: center; gap: 14px; }
+  .range-row input[type=range] { flex: 1; accent-color: var(--ink); min-width: 120px; }
+  .range-row output { font: 700 1.1rem var(--sans); color: var(--ink); min-width: 2.5ch; text-align: right; }
+  .seg { display: inline-flex; border: 2px solid var(--rule-strong); }
+  .seg label { position: relative; margin: 0; }
+  .seg label + label { border-left: 2px solid var(--rule-strong); }
+  .seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .seg span { display: block; padding: 9px 14px; font: 700 0.9rem var(--sans); background: var(--paper); color: var(--text); }
+  .seg input:checked + span { background: var(--ink); color: #fff; }
+  .seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: -3px; }
+  .assumption { display: block; margin-top: 6px; font: 400 0.8rem var(--sans); color: var(--text-2); }
+  .assumption b { color: var(--ink); }
+  .result { font-size: 1.15rem; line-height: 1.45; margin: 22px 0 0; max-width: 68ch; }
+  .result b { color: var(--ink); }
+
+  table.recs { border-collapse: collapse; width: 100%; }
+  .recs th { text-align: left; vertical-align: top; width: 110px; padding: 10px 12px 10px 0; font: 700 0.8rem var(--sans); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
+  .recs td { padding: 10px 0; font-size: 1rem; }
+  .recs tr { border-top: 1px solid var(--rule); }
+  ol.metrics { list-style: none; counter-reset: m; margin: 0; padding: 0; }
+  .metrics li { counter-increment: m; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); padding: 12px 0; border-top: 1px solid var(--rule); }
+  .metrics li::before { content: counter(m); font: 700 1.1rem var(--sans); color: var(--ink); }
+  .metrics b { display: block; font: 700 0.95rem var(--sans); margin-bottom: 2px; }
+
+  footer { border-top: 1px solid var(--rule); padding: 28px 0 80px; }
+  footer p { max-width: 80ch; }
+  .tag { position: fixed; left: 12px; bottom: 10px; z-index: 5; font: 400 12px var(--sans); color: var(--text-2); background: var(--paper); padding: 3px 6px; border: 1px solid var(--rule); }
+  .nojs { padding: 14px var(--gutter); background: #e6eef1; font: 400 0.95rem var(--sans); }
+
+  @media (max-width: 900px) {
+    .scrolly .wrap { grid-template-columns: minmax(0, 1fr); }
+    .chart-pin { grid-row: 1; height: 52vh; padding: 10px 0; z-index: 0; background: var(--paper-2); }
+    .units { height: 40vh; }
+    .steps { grid-row: 2; padding: 0 0 20vh; position: relative; z-index: 1; }
+    .step, .step:first-child { min-height: 80vh; align-items: flex-start; padding-top: 10vh; }
+    .step .copy { background: var(--paper); padding: 14px 16px 6px; }
+    .two { grid-template-columns: minmax(0, 1fr); }
+    .finding { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+  }
+  @media (max-width: 600px) {
+    .sim .controls { grid-template-columns: minmax(0, 1fr); }
+    .rows li b:first-child { display: block; }
+    .units .lbl { font-size: 0.65rem; } .units .lbl b { font-size: 0.72rem; }
+    .recs th { width: 84px; }
+  }
+  @media print {
+    body { font-size: 10.5pt; }
+    .top nav, .actions, .more, .chart-pin canvas, .units .lbl, .tag, .range-row input { display: none; }
+    .hero .wrap { min-height: 0; padding: 12pt 0; }
+    .scrolly, .chart-pin { background: none; }
+    .scrolly .wrap { display: block; }
+    .chart-pin { position: static; height: auto; padding: 0; }
+    .units { height: auto; }
+    .units .sr-only { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; }
+    .steps { padding: 0; }
+    .step, .step:first-child { min-height: 0; display: block; padding: 8pt 0; break-inside: avoid; }
+    .step .copy { background: none; padding: 0; }
+    .sec { padding: 14pt 0; break-inside: avoid; }
+    .figure, .lag .val, b.t, .result b { color: #000; }
+    .lag .bar { fill: #000; }
+    a { color: #000; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+  table.data-print { border-collapse: collapse; font: 400 0.85rem var(--sans); margin-top: 6pt; }
+  .data-print th, .data-print td { padding: 3pt 10pt 3pt 0; border-bottom: 1px solid var(--rule); text-align: left; }
+  .data-print td { text-align: right; }
+</style>
+</head>
+<body>
+<noscript><p class="nojs">This mockup fills every figure from the weekly data and needs JavaScript. The same findings, in text and tables, are on the <a href="../scorecard.html">NVD Watch scorecard</a>.</p></noscript>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./d-numbers.html">NVD Watch <span>· weekly scorecard of the U.S. vulnerability warning system</span></a>
+    <nav aria-label="Pages">
+      <a href="../scorecard.html">Read the scorecard</a>
+      <a href="../brief.pdf">Policy brief</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h-figure">
+  <div class="wrap">
+    <p class="kicker">New CVEs published <span data-fill="window"></span></p>
+    <div class="finding">
+      <p class="figure" id="h-figure" data-count="pct_cpe"><span data-fill="pct_cpe"></span></p>
+      <p class="what">of <span data-fill="live"></span> new CVEs carry CPE, the product identifier scanners match on.
+        <small><span data-fill="with_cpe"></span> of <span data-fill="live"></span> CVEs, Rejected records excluded. CPE exists only on records NIST has enriched. Counted by NVD Watch from the NVD API, pulled <span data-fill="pulled"></span>.</small>
+      </p>
+    </div>
+    <ul class="rows">
+      <li><b>When it counts</b> Of the <span data-fill="rd_pub"></span> CVEs CISA listed as exploited this window that were already public (and not enriched before the April 2026 triage), <b class="t"><span data-fill="rd_ready"></span> had CPE before the listing</b>. Once listed, NIST met its one-business-day goal for <span data-fill="goal"></span>.</li>
+      <li><b>The fix</b> Re-check a CVE without CPE when its EPSS score reaches <span data-fill="t_pct"></span>: <b class="t">up to <span data-fill="requeue"></span> a month</b>, <span data-fill="capacity"></span> of NIST's peak output, about <span data-fill="cost"></span> a year. No new money.</li>
+    </ul>
+    <div class="actions">
+      <a class="btn primary" href="../scorecard.html">Read the scorecard</a>
+      <a class="btn outline" href="../brief.pdf">Policy brief (PDF)</a>
+    </div>
+    <p class="more">Scroll for the evidence, one square per CVE.</p>
+  </div>
+</section>
+
+<section class="scrolly" aria-label="One square per CVE">
+  <div class="wrap">
+    <div class="steps">
+      <div class="step" data-state="0"><div class="copy">
+        <h2>One square per CVE</h2>
+        <p>All <span data-fill="live"></span> vulnerabilities the NVD published from <span data-fill="window"></span>, grouped by their NVD status. <span data-fill="ns_share"></span> are Not Scheduled: NIST does not plan to enrich them.</p>
+      </div></div>
+      <div class="step" data-state="1"><div class="copy">
+        <h2><span class="n">1</span>The gap</h2>
+        <p>Only <b class="t"><span data-fill="pct_cpe"></span></b> can be matched by a scanner: <span data-fill="with_cpe"></span> squares carry CPE. <span data-fill="none_list"></span> have none.</p>
+        <p>The gap is the identifier, not the product information: the CNA that published the record names a vendor and product in free text for <span data-fill="cna_product"></span> of new CVEs. Severity scores are not the gap either; <span data-fill="any_cvss"></span> already carry one.</p>
+        <ul class="legend" aria-hidden="true"><li><i style="background:var(--dot)"></i>Has CPE</li><li><i style="background:var(--nocpe)"></i>No CPE</li></ul>
+      </div></div>
+      <div class="step" data-state="2"><div class="copy">
+        <h2><span class="n">2</span>The gate</h2>
+        <p>Exploited ones get through: <b class="t"><span data-fill="kev"></span></b> CVEs from this window that CISA lists as exploited (KEV) have CPE. For software outside NIST's federal and critical-software priorities, the KEV listing is what unlocks CPE.</p>
+        <p>But did defenders have CPE <i>before</i> CISA confirmed the attack? Of the <span data-fill="rd_pub"></span> CVEs added to KEV in this window that were already public (and not enriched before the April 2026 triage), <b class="t"><span data-fill="rd_ready"></span> had CPE before the listing</b>. The other <span data-fill="rd_after"></span> got it only afterward, <span data-fill="rd_2h"></span> of them within two hours of NVD logging the listing. Once listed, <span data-fill="goal"></span> had CPE within one business day, NIST's own goal.</p>
+        <p class="note">Two different groups. The marked squares are the <span data-fill="kev_n"></span> CVEs published in this window that are in KEV. Readiness and the goal count the <span data-fill="listed"></span> KEV additions in the window, many published earlier.</p>
+        <ul class="legend" aria-hidden="true"><li><i style="background:var(--dot)"></i>In KEV, has CPE</li><li><i style="background:var(--faded)"></i>Everything else</li></ul>
+      </div></div>
+      <div class="step" data-state="3"><div class="copy">
+        <h2><span class="n">3</span>The fix</h2>
+        <p>Re-check <b class="t">up to <span data-fill="requeue"></span> a month</b>. Move any CVE without CPE (Not Scheduled, Awaiting Enrichment or Received) into the KEV queue, under the existing one-business-day goal, once its EPSS score reaches <span data-fill="t_pct"></span>.</p>
+        <p>Measured from the whole NVD stock: <span data-fill="one_time"></span> such CVEs once, then <span data-fill="requeue_range"></span> a month, at most <span data-fill="capacity"></span> of the roughly <span data-fill="peak"></span> CVEs a month NIST has processed at its peak (Commerce OIG).</p>
+        <p class="note">The <span data-fill="requeue"></span> marked squares show the size of the highest measured month next to one month of new CVEs. Which squares is arbitrary: the re-queues come from the stock of <span data-fill="stock"></span> CVEs without CPE, not only this window.</p>
+      </div></div>
+    </div>
+    <div class="chart-pin">
+      <figure>
+        <div class="units">
+          <canvas aria-hidden="true"></canvas>
+          <table class="sr-only data-print" id="units-table">
+            <caption>New CVEs by NVD status, <span data-fill="window"></span>: one square per CVE in the chart</caption>
+            <thead><tr><th scope="col">Status</th><th scope="col">CVEs</th><th scope="col">With CPE</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <figcaption class="note">One square per CVE; counts are real, which square stands for which CVE is arbitrary. Groups in order of size; status labels are NIST's display names.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec lag" id="gate" aria-labelledby="h-gate">
+  <div class="wrap">
+    <h2 id="h-gate"><span class="n">2</span>The gate, by year</h2>
+    <p class="lede">For software outside NIST's federal and critical-software priorities, CPE arrives only after CISA lists the CVE as exploited, and that listing comes after attacks have begun.</p>
+    <div class="two">
+      <figure id="lag-figure"></figure>
+      <div>
+        <p id="lag-sentence"></p>
+        <p class="note">EPSS, FIRST's daily exploitation-probability score, is not an intake screen for brand-new CVEs. Its job in the rule is to bring back CVEs that were set aside, when their score rises.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="fix" aria-labelledby="h-fix">
+  <div class="wrap">
+    <h2 id="h-fix"><span class="n">3</span>The fix: try the numbers</h2>
+    <p class="lede">No per-CVE enrichment cost has been published, so this is arithmetic on stated inputs. The volume is measured; the minutes are an assumption.</p>
+    <form class="sim" id="sim" aria-labelledby="h-sim">
+      <h3 id="h-sim" class="sr-only">Re-check cost estimate</h3>
+      <div class="controls">
+        <div>
+          <label for="sim-cves">CVEs re-queued per month</label>
+          <div class="range-row">
+            <input type="range" id="sim-cves" step="1">
+            <output id="sim-cves-out" for="sim-cves"></output>
+          </div>
+          <span class="assumption">Measured: <span data-fill="requeue_range"></span> a month in four 30-day windows, <span data-fill="rq_span"></span>.</span>
+        </div>
+        <fieldset>
+          <legend>Analyst-minutes per CVE</legend>
+          <div class="seg" id="sim-minutes"></div>
+          <span class="assumption"><b>Assumption.</b> Minutes per CVE is an assumption.</span>
+        </fieldset>
+      </div>
+      <p class="result" id="sim-sentence" aria-live="polite"></p>
+      <p class="note" id="sim-once"></p>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="act" aria-labelledby="h-act">
+  <div class="wrap">
+    <h2 id="h-act"><span class="n">4</span>Who should act</h2>
+    <p class="lede">Two stakeholders, one rule, three numbers.</p>
+    <div class="two">
+      <table class="recs">
+        <tr><th scope="row">NIST</th><td>Adopt and publish a daily EPSS <span data-fill="t_pct"></span> re-check rule that moves any CVE without CPE into the KEV queue under the existing one-business-day goal, and log every re-queue. Pass through CPE that CNAs already supply, and assign provisional CPE on exact dictionary matches. Publish the three metrics quarterly with frozen definitions.</td></tr>
+        <tr><th scope="row">Congress</th><td>Add Commerce-Justice-Science appropriations report language directing NIST to publish the three quarterly metrics, and make them the yardstick for the GAO review House members requested in June 2025. No new money.</td></tr>
+      </table>
+      <ol class="metrics">
+        <li><div><b>Pre-KEV readiness</b>Of the CVEs added to KEV that were public before listing, the share that already had CPE. This window: <span data-fill="rd_ready"></span> of <span data-fill="rd_pub"></span> (KEV goal: <span data-fill="goal"></span>).</div></li>
+        <li><div><b>CPE coverage by publication month</b>Share of non-rejected CVEs with CPE for each month's cohort, re-measured every quarter.</div></li>
+        <li><div><b>Re-queues and their hit rate</b>CVEs re-queued under the rule each month, their time to enrichment, and how many later reach KEV or show exploitation.</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="note">Counts from the NVD API 2.0, the CISA KEV catalog and FIRST EPSS, pulled <span data-fill="pulled"></span>; peak output from Commerce OIG-26-020-I. Re-check volume measured <span data-fill="rq_measured"></span>. Every definition, the method behind each figure and a citation are on the <a href="../scorecard.html">scorecard</a>.</p>
+  </div>
+</footer>
+<p class="tag">Mockup D · Numbers first (not the live site)</p>
+
+<script src="../cost.js"></script>
+<script type="module" src="d-numbers.js"></script>
+</body>
+</html>

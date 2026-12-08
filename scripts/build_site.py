@@ -4,7 +4,8 @@ build_site.py — render the scorecard page from processed data.
 Reads  data/processed/summary.json; data/processed/cves_sample.csv only as a cross-check, when it is from the
        same pull (it is git-ignored, so it lags after a weekly bot commit)
 Fills  site/template.html  ({{token}} placeholders)
-Writes site/index.html and site/data/summary.json
+Writes site/scorecard.html and site/data/summary.json (the front page, site/index.html, is the 3D story;
+       it is hand-written and reads site/data/*.json at runtime)
 
 Why render at build time: the page is then correct with JavaScript off, prints as a
 report, and every number on it traces to one JSON file produced by fetch_sample.py.
@@ -252,8 +253,10 @@ def main():
 
     # Canonical URL for the static citation (JS-off and print). Set SITE_URL in .env or the environment
     # once the page is deployed; until then the citation carries no URL rather than a placeholder.
+    # The citation names the scorecard page itself, not the site root (the root is the 3D story).
     site_url = os.environ.get("SITE_URL", "").strip()
-    site_url_line = f' Available at <a href="{escape(site_url)}">{escape(site_url)}</a>.' if site_url else ""
+    cite_url = site_url.rstrip("/") + "/scorecard.html" if site_url else ""
+    site_url_line = f' Available at <a href="{escape(cite_url)}">{escape(cite_url)}</a>.' if cite_url else ""
 
     # Re-check volume, measured once from the whole NVD stock (scripts/research/recheck_volume.py plus an
     # NVD change-history check; see docs/research/notes/open_items_recheck_volume.md). Not rebuilt weekly,
@@ -496,7 +499,7 @@ def main():
     if missing:
         sys.exit(f"template tokens with no value: {', '.join(missing)}")
     html = re.sub(r"{{(\w+)}}", lambda m: values[m.group(1)], template)
-    (SITE / "index.html").write_text(html, encoding="utf-8")
+    (SITE / "scorecard.html").write_text(html, encoding="utf-8")
 
     (SITE / "data").mkdir(exist_ok=True)
     shutil.copy(PROCESSED / "summary.json", SITE / "data" / "summary.json")
@@ -511,7 +514,7 @@ def main():
     hist.mkdir(parents=True, exist_ok=True)
     shutil.copy(PROCESSED / "summary.json", hist / "summary.json")
     shutil.copy(ke_path, hist / "kev_enrichment.json")
-    print(f"wrote site/index.html from data pulled {values['pulled_at']} ({values['n_total']} CVEs)")
+    print(f"wrote site/scorecard.html from data pulled {values['pulled_at']} ({values['n_total']} CVEs)")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front-page mockups · NVD Watch</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  :root { color-scheme: light; --ink: #1d4e5f; --text: #1f2328; --text-2: #4a4f55; --rule: #d8d2c8; --paper: #f7f5f1; --focus: #b8471b;
+          --serif: "Source Serif 4", Georgia, serif; --sans: "Public Sans", "Helvetica Neue", Arial, sans-serif; }
+  body { margin: 0; background: var(--paper); color: var(--text); font-family: var(--serif); }
+  a { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 24px 64px; }
+  .kicker { font: 700 12px var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-2); margin: 0 0 10px; }
+  h1 { font: 600 clamp(2rem, 4vw, 2.8rem)/1.05 var(--serif); letter-spacing: -0.02em; margin: 0 0 14px; }
+  .lede { font-size: 1.15rem; line-height: 1.45; max-width: 62ch; margin: 0 0 28px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 3rem 1fr; gap: 4px 16px; border-top: 1px solid var(--rule); padding: 18px 0; }
+  li .l { font: 700 1.6rem/1 var(--sans); color: var(--ink); grid-row: span 3; }
+  li h2 { font: 700 1.1rem var(--sans); margin: 0; }
+  li h2 a { text-decoration: none; border-bottom: 2px solid var(--ink); }
+  li p { margin: 0; font-size: 1.02rem; line-height: 1.5; max-width: 66ch; }
+  li .trade { font: 400 0.88rem/1.45 var(--sans); color: var(--text-2); }
+  .note { font: 400 0.85rem/1.5 var(--sans); color: var(--text-2); border-top: 2px solid var(--text); padding-top: 14px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">NVD Watch · front-page mockups · December 7, 2026 pull</p>
+  <h1>Four ways to open the site</h1>
+  <p class="lede">Each option is a full front page built on the live weekly data, with the scorecard one click away. Scroll each one from top to bottom. None of them is the live site.</p>
+  <ol>
+    <li><span class="l">0</span><h2><a href="../">The current story, now at the root</a></h2>
+      <p>"The data in 3D" as it stands: a cloud of 18,798 dots sorts into status towers, then the KEV and re-queue rings.</p>
+      <p class="trade">The baseline. The finding arrives on the second screen and the cost on the fourth.</p></li>
+    <li><span class="l">A</span><h2><a href="a-answer-first.html">Answer first</a></h2>
+      <p>The same towers story, re-cut: the first screen states the share with CPE, the rule and its cost, with the scorecard and brief buttons. Then a chapter rail, readiness on the gate screen, and a closing "who should act" screen.</p>
+      <p class="trade">Smallest change from today. A two-minute reader gets the whole argument without scrolling; the 3D becomes evidence rather than the opening act.</p></li>
+    <li><span class="l">B</span><h2><a href="b-field.html">The field</a></h2>
+      <p>Every CVE is a square tile on a floor. Seen from above it reads as a flat unit chart of the share with CPE; the camera then tilts, the exploited CVEs rise as columns and the monthly re-checks lift out of Not Scheduled.</p>
+      <p class="trade">The proportion is easiest to read here (area, not tower height), and the move from 2D to 3D is the reveal. Heavier on the GPU than the dots.</p></li>
+    <li><span class="l">C</span><h2><a href="c-exploited.html">The exploited</a></h2>
+      <p>Only the CVEs CISA listed as exploited this window, one lane each, on a time axis centred on the listing. A dot marks when CPE arrived: before the listing (ready) or after it.</p>
+      <p class="trade">Shows the "when defenders need it" test, metric 1, directly. It is per-CVE evidence from the NVD change history, not a count. Fewer dots, so less spectacle, and the log time scale needs its label.</p></li>
+    <li><span class="l">D</span><h2><a href="d-numbers.html">Numbers first</a></h2>
+      <p>No WebGL. The lead figure counts up, a pinned 2D unit chart recolours as you scroll, and a small cost simulator and the recommendations follow.</p>
+      <p class="trade">The contrast case: fastest, prints, works on any machine. It gives up the 3D you asked to lead with.</p></li>
+  </ol>
+  <p class="note">Every number is read from the same <code>data/*.json</code> files the scorecard uses, so the mockups update with the weekly pull. Dot and tile positions within a group are arbitrary; counts and colours are real. <a href="../scorecard.html">Scorecard</a> · <a href="../brief.pdf">Policy brief</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup A · Answer first · NVD Watch</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d4e5f'/%3E%3Crect x='6' y='22' width='20' height='3' fill='%23fff'/%3E%3Crect x='6' y='8' width='9' height='3' fill='%23fff'/%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<style>
+  :root { color-scheme: light; --ink: #1d4e5f; --dot-ink: #0e7c99; --text: #1f2328; --text-2: #4a4f55; --rule: #d8d2c8; --paper: #f7f5f1; --focus: #b8471b;
+          --serif: "Source Serif 4", Georgia, serif; --sans: "Public Sans", "Helvetica Neue", Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background: var(--paper); color: var(--text); font-family: var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+  a { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .stage { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  .tower-labels { position: fixed; inset: 0; pointer-events: none; }
+  .tower-labels span { position: absolute; transform: translate(-50%, 0); width: 92px; font: 700 12px/1.25 var(--sans); color: var(--text-2); text-align: center; }
+  .tower-labels b { display: block; color: var(--ink); font-size: 14px; }
+  .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--ink); z-index: 4; }
+
+  header { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 16px 28px; z-index: 3; font-family: var(--sans); font-size: 14px; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  header .brand { font-weight: 800; color: var(--ink); text-decoration: none; }
+  header .brand span { font-weight: 400; color: var(--text-2); }
+  header nav { display: flex; gap: 22px; font-weight: 700; }
+  .nogl { position: fixed; top: 64px; left: 28px; right: 28px; z-index: 2; max-width: 560px; margin: 0; padding: 10px 14px; background: var(--paper); border-left: 3px solid var(--ink); font: 400 13px/1.45 var(--sans); color: var(--text-2); }
+  .no-webgl .stage, .no-webgl .tower-labels { display: none; }
+
+  /* Chapter rail: where you are in the argument, and a way to jump. */
+  .rail { position: fixed; left: 28px; top: 50%; transform: translateY(-50%); z-index: 2; margin: 0; padding: 0; list-style: none; font: 700 12px var(--sans); }
+  .rail li { margin: 0 0 14px; }
+  .rail a { display: flex; align-items: center; gap: 10px; color: var(--text-2); text-decoration: none; opacity: 0.75; }
+  .rail a .n { display: inline-block; width: 22px; height: 22px; line-height: 20px; text-align: center; border: 1px solid var(--rule); background: var(--paper); }
+  .rail a .t { opacity: 0; transition: opacity 0.2s; }
+  .rail:hover a .t, .rail a:focus-visible .t, .rail a.on .t { opacity: 1; }
+  .rail a.on { color: var(--ink); opacity: 1; }
+  .rail a.on .n { border-color: var(--ink); background: var(--ink); color: #fff; }
+
+  .step { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 90px 6vw 80px calc(6vw + 60px); pointer-events: none; }
+  .step.right { justify-content: flex-end; }
+  .copy { max-width: 420px; pointer-events: auto; background: rgba(247, 245, 241, 0.9); padding: 22px 24px; }
+  .kicker { font: 700 12px var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-2); margin: 0 0 12px; }
+  h2 { font: 600 clamp(2rem, 4.4vw, 3.6rem)/1 var(--serif); letter-spacing: -0.025em; margin: 0 0 16px; }
+  h2 em { font-style: normal; color: var(--ink); }
+  .copy p { font-size: 1.1rem; line-height: 1.5; margin: 0 0 10px; }
+  .copy .src { font: 400 12px/1.45 var(--sans); color: var(--text-2); }
+  .legend { font: 700 12px var(--sans); display: flex; gap: 14px; margin-top: 12px; color: var(--text-2); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+  /* The answer, on the first screen. One display figure. */
+  .hero .copy { max-width: 560px; background: rgba(247, 245, 241, 0.93); padding: 28px 30px; }
+  .hero h1 { font: 600 clamp(2.3rem, 5vw, 4rem)/1 var(--serif); letter-spacing: -0.025em; margin: 0 0 18px; }
+  .hero h1 .fig { display: block; color: var(--ink); font-size: clamp(4.2rem, 10vw, 7.5rem); line-height: 0.9; letter-spacing: -0.03em; margin-bottom: 6px; }
+  .hero .fix { border-top: 2px solid var(--ink); padding-top: 14px; margin-top: 16px; }
+  .hero .fix b { color: var(--ink); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .btn { display: inline-flex; align-items: center; padding: 10px 16px; border: 2px solid var(--ink); font: 700 14px var(--sans); text-decoration: none; }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn:hover { background: #e6eef1; color: var(--ink); }
+  .btn.primary:hover { background: #153a47; color: #fff; }
+
+  .act .copy { max-width: 620px; }
+  .act h3 { font: 700 13px var(--sans); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink); margin: 16px 0 6px; }
+  .ruled { list-style: none; margin: 0; padding: 0; }
+  .ruled li { border-top: 1px solid var(--rule); padding: 9px 0; font-size: 1rem; line-height: 1.45; }
+  .ruled li b { font-family: var(--sans); font-size: 0.92rem; color: var(--ink); }
+  ol.ruled { counter-reset: m; }
+  ol.ruled li { counter-increment: m; padding-left: 2em; position: relative; }
+  ol.ruled li::before { content: counter(m); position: absolute; left: 0; font: 700 1.05rem var(--sans); color: var(--ink); }
+
+  .scrollhint { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); font: 700 12px var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); transition: opacity 0.4s; }
+  .mocktag { position: fixed; left: 12px; bottom: 10px; z-index: 5; font: 400 12px var(--sans); color: var(--text-2); background: var(--paper); padding: 2px 6px; }
+  .nojs { max-width: 560px; margin: 20vh auto; padding: 0 24px; font-size: 1.15rem; line-height: 1.5; }
+
+  @media (max-width: 900px) {
+    .step, .step.right { justify-content: center; align-items: flex-end; padding: 80px 5vw 12vh; }
+    .copy { max-width: 560px; }
+    .rail { display: none; }
+    header nav { gap: 14px; }
+    .tower-labels span { font-size: 10px; } .tower-labels b { font-size: 12px; }
+  }
+  @media (max-width: 600px) { .tower-labels { display: none; } header .brand span { display: none; } .hero .copy { padding: 20px; } }
+  @media print { .stage, .tower-labels, .scrollhint, .progress, .rail, .mocktag { display: none; } header { position: static; } .step { min-height: 0; padding: 12pt 0; } .copy { background: none; max-width: none; } }
+</style>
+</head>
+<body>
+<noscript><div class="nojs"><p>This page draws one dot for each new vulnerability and needs JavaScript and WebGL. The same findings, in text and tables, are on the <a href="../scorecard.html">NVD Watch scorecard</a>.</p></div></noscript>
+
+<div class="progress" aria-hidden="true"></div>
+<canvas class="stage" aria-hidden="true"></canvas>
+<div class="tower-labels" aria-hidden="true"></div>
+<header>
+  <a class="brand" href="./">NVD Watch <span>· weekly scorecard of the U.S. vulnerability warning system</span></a>
+  <nav aria-label="Pages"><a href="../scorecard.html">Scorecard</a><a href="../brief.pdf">Policy brief</a></nav>
+</header>
+<ol class="rail" aria-label="Chapters">
+  <li><a href="#gap" data-ch="1"><span class="n">1</span><span class="t">The gap</span></a></li>
+  <li><a href="#gate" data-ch="2"><span class="n">2</span><span class="t">The gate</span></a></li>
+  <li><a href="#fix" data-ch="3"><span class="n">3</span><span class="t">The fix</span></a></li>
+  <li><a href="#act" data-ch="4"><span class="n">4</span><span class="t">Who should act</span></a></li>
+</ol>
+<p class="nogl" hidden>This browser cannot draw the 3D view (WebGL is off or unavailable). Every figure is still in the text as you scroll, and the <a href="../scorecard.html">scorecard</a> has the tables.</p>
+<div class="scrollhint" aria-hidden="true">Scroll to sort every CVE</div>
+<p class="mocktag">Mockup A · Answer first (not the live site)</p>
+
+<main>
+  <section class="step hero"><div class="copy">
+    <p class="kicker">Week ending <span data-fill="week"></span> · CVEs published <span data-fill="window"></span></p>
+    <h1><span class="fig" data-count="pct_cpe"></span>of <span data-fill="live"></span> new CVEs can be matched by a scanner.</h1>
+    <p>The rest reach defenders without CPE, the product identifier vulnerability scanners match on. NIST enriches by who uses the software, or confirmed attacks.</p>
+    <p class="fix">We propose one rule: <b>re-check the rest when attack signals rise.</b> Up to <span data-fill="requeue"></span> CVEs a month, <span data-fill="share_peak"></span> of NIST's peak output, roughly <span data-fill="cost"></span> a year.</p>
+    <div class="actions"><a class="btn primary" href="../scorecard.html">Read the scorecard</a><a class="btn" href="../brief.pdf">Policy brief (PDF)</a></div>
+  </div></section>
+
+  <section class="step right" id="gap" data-ch="1"><div class="copy">
+    <p class="kicker">1 · The gap</p>
+    <h2>One dot per CVE, sorted by NVD status.</h2>
+    <p>Tower height is proportional to count. Teal dots carry CPE: <span data-fill="with_cpe"></span> of <span data-fill="live"></span>. The tallest tower is Not Scheduled, which has none.</p>
+    <div class="legend" aria-hidden="true"><span><i style="background:var(--dot-ink)"></i>Has CPE</span><span><i style="background:#cdc5b8"></i>No CPE</span></div>
+  </div></section>
+
+  <section class="step" id="gate" data-ch="2"><div class="copy">
+    <p class="kicker">2 · The gate</p>
+    <h2>Exploited ones get through: <em data-fill="kev"></em>.</h2>
+    <p>These are the window's CVEs that CISA lists as exploited. For software outside NIST's federal and critical-software priorities, a KEV listing is what unlocks CPE.</p>
+    <p>Defenders need CPE before the listing, not after. Of the <span data-fill="ready_of"></span> CVEs CISA listed in this window that were already public, <b data-fill="ready"></b> had CPE before the listing. Median publication-to-listing lag: <span data-fill="lag_first"></span>, <span data-fill="lag_last"></span>.</p>
+    <p class="src">Readiness counts listings in the window of any publication year, a different group from the dots. NVD CVE Change History; CISA KEV.</p>
+  </div></section>
+
+  <section class="step right" id="fix" data-ch="3"><div class="copy">
+    <p class="kicker">3 · The fix</p>
+    <h2>Re-check <em data-fill="requeue"></em> a month.</h2>
+    <p>Re-queue a set-aside CVE when its EPSS score crosses <span data-fill="t_pct"></span>: <span data-fill="one_time"></span> CVEs once, then at most <span data-fill="requeue"></span> a month. That is <span data-fill="share_peak"></span> of NIST's peak monthly output, roughly <span data-fill="cost"></span> a year.</p>
+    <p class="src">Volume: our count of CVEs without CPE that crossed EPSS <span data-fill="t_pct"></span>, the highest of four months (<span data-fill="requeue_range"></span>), measured <span data-fill="rq_measured"></span>. Peak output: Commerce OIG. Cost: 45 analyst-minutes at $120 an hour, an assumption.</p>
+  </div></section>
+
+  <section class="step act" id="act" data-ch="4"><div class="copy">
+    <p class="kicker">4 · Who should act</p>
+    <h2>Two stakeholders, one rule, three numbers.</h2>
+    <ul class="ruled">
+      <li><b>NIST</b> · Adopt a daily EPSS <span data-fill="t_pct"></span> re-check that moves any CVE without CPE into the KEV queue under the existing one-business-day goal. Pass through CPE that CNAs already supply. Publish three metrics quarterly.</li>
+      <li><b>Congress</b> · Commerce-Justice-Science report language directing NIST to publish the metrics, and the metrics as the yardstick for the GAO review requested in June 2025. No new money.</li>
+    </ul>
+    <h3>Three quarterly metrics</h3>
+    <ol class="ruled">
+      <li>Pre-KEV readiness: this window, <span data-fill="ready"></span> of <span data-fill="ready_of"></span> (KEV goal: <span data-fill="goal"></span>).</li>
+      <li>CPE coverage by publication month.</li>
+      <li>Re-queues and their hit rate.</li>
+    </ol>
+    <p class="src" style="margin-top:14px">NVD API 2.0, CISA KEV, FIRST EPSS, Commerce OIG-26-020-I; pulled <span data-fill="pulled"></span>. Each dot is one CVE; its place inside a tower is arbitrary. <a href="../scorecard.html">Definitions, sources and a citation are on the scorecard.</a></p>
+  </div></section>
+</main>
+
+<script src="../cost.js"></script>
+<script type="module" src="a-answer-first.js"></script>
+</body>
+</html>

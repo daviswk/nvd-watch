@@ -19,7 +19,7 @@ A public scorecard for the U.S. vulnerability warning system (NIST NVD + CISA KE
    ```bash
    python scripts/build_site.py
    ```
-   This fills `site/template.html` from the files in `data/processed/` and writes `site/index.html`. It stops if the KEV file is from a different pull than `summary.json`. A fresh clone can skip step 3: the committed data builds the current page. Open it with any static server, for example `python -m http.server 8765 --directory site`.
+   This fills `site/template.html` from the files in `data/processed/` and writes the scorecard, `site/scorecard.html`. It stops if the KEV file is from a different pull than `summary.json`. A fresh clone can skip step 3: the committed data builds the current page. Open it with any static server, for example `python -m http.server 8765 --directory site`.
 
 ## Layout
 ```
@@ -34,12 +34,12 @@ design/mockups/            earlier scorecard mockups (reference only)
 scripts/fetch_sample.py    NVD + KEV + EPSS pull for a 30-day window
 scripts/kev_enrichment.py  CPE timing for KEV-listed CVEs (readiness, one-business-day goal)
 scripts/kev_lag.py         median CVE-to-KEV lag by year
-scripts/build_site.py      renders site/index.html from data/processed/
+scripts/build_site.py      renders site/scorecard.html from data/processed/
 scripts/check_*.py         offline checks: KEV rules and sentences, cost model
 scripts/research/          one-time measurements behind the brief (re-check volume, trigger recall)
 .github/workflows/         weekly rebuild (Mondays) and Pages deploy
 data/                      raw (git-ignored), processed, and one folder per pull in history/
-site/                      the scorecard page: template.html (source), index.html (rendered), styles.css, app.js
+site/                      index.html + story.js (front page, the 3D story); scorecard: template.html (source), scorecard.html (rendered), styles.css, app.js
 docs/data-notes.md         what each data pull showed and how it was checked
 PRODUCT.md, DESIGN.md      product truth and the visual system (Impeccable)
 ```
