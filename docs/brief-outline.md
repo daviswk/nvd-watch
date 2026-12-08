@@ -1,6 +1,6 @@
 # Policy brief outline (≤ 3 pages)
 
-**Title (working):** Re-check, Then Measure: Closing the Product-Data Gap in the National Vulnerability Database
+**Title:** Pass Through, Measure, Then Re-check: Closing the Product-Data Gap in the National Vulnerability Database
 
 **Dec 7 trim:** the draft is `brief/brief.md`. It keeps 1A and 1B, cuts the CISA ask and the 0.10 column, uses three metrics (readiness with KEV goal; coverage by month; re-queues and hit rate), and cites the Nov 7 pull with ranges across seven pulls instead of a `brief-v1` tag. Where this outline differs, the draft and `CLAUDE.md` ("Decided Dec 7") win.
 

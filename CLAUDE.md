@@ -58,7 +58,11 @@ Full record: `docs/red-team-dec7-response.md`; numbers: `scripts/research/redtea
 - **NIST's output held:** 3,619–5,047 CVEs first given CPE a month in 2026. Volume leads "why now" (4,302 → 17,052 non-rejected a month, January to October); the kernel CNA is 6.3% of the rise.
 - **The re-check's measured benefit is small:** 6 of 108 past candidates later reached KEV; 0 of the 15 stock CVEs listed Nov 8 – Dec 7 had reached 0.05. Say "safety net" and "yield outside KEV unproven". Drop rule (our proposal): under 1 in 50 after four quarters.
 - **"About half before and after the triage" is retired.** Say "the gap predates the triage; the triage made waiting the stated policy".
-- **Definitions are versioned** (v3 since Dec 7, frozen for the brief; `DEFINITIONS_VERSION` in `build_site.py`). Never "cannot drift".
+- **Order of the NIST ask (second review, Dec 7):** automated CPE first, the three metrics second, the EPSS re-check last, as a backstop. The brief's title is "Pass Through, Measure, Then Re-check". One denominator for the re-check's share: NIST's peak of about 5,000 a month (OIG; our count 5,047 in September 2026). Dollars are illustrative and never lead.
+- **Metric 2 is CPE coverage at 30 and 60 days from publication** (definitions v4).
+- **The 1-in-50 drop rule** is about eight times the stock's base rate (15 of 76,217 reached KEV in a month, roughly 1 in 420 a year).
+- **Commits that change `brief/brief.md` carry Will as the only author:** no Co-Authored-By line. Commit the brief apart from other files.
+- **Definitions are versioned** (v4 since Dec 7, frozen for the brief; `DEFINITIONS_VERSION` in `build_site.py`). Never "cannot drift".
 - **The brief cites `site/snapshots/2026-11-07/`** (written by `build_site.write_snapshot`). Readiness and KEV-goal figures carry 95% Wilson intervals.
 - **`build_site.py` now also writes the front page's numbers into `site/index.html`** (`fill_front_page`); the page is otherwise hand-written.
 - **Who is hurt:** name tools from their documentation (Dependency-Check wholly on CPE; Grype, Dependency-Track, Defender partly). No published evidence that named organizations missed vulnerabilities; do not claim it.
