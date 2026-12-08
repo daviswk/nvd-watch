@@ -1,0 +1,472 @@
+{
+ "about": "redteam_dec7.py \u2014 measurements for the Dec 7 red team. Research script, not part of the site build.",
+ "run_date": "2026-12-07",
+ "feeds_snapshot": "2026-11-07",
+ "history_through": "2026-12-06",
+ "initial_analysis_events_2026": 48482,
+ "cves_with_first_cpe_event": 48478,
+ "A_check": {
+  "cves_2026_with_cpe_in_feeds": 41446,
+  "with_initial_analysis_cpe_event": 41442,
+  "pct": 100.0
+ },
+ "B_cpe_by_age": [
+  {
+   "month": "2026-01",
+   "non_rejected": 4302,
+   "cpe_within_30d": 2138,
+   "pct_30d": 49.7,
+   "cpe_within_60d": 2461,
+   "pct_60d": 57.2
+  },
+  {
+   "month": "2026-02",
+   "non_rejected": 4616,
+   "cpe_within_30d": 2796,
+   "pct_30d": 60.6,
+   "cpe_within_60d": 3020,
+   "pct_60d": 65.4
+  },
+  {
+   "month": "2026-03",
+   "non_rejected": 6234,
+   "cpe_within_30d": 3980,
+   "pct_30d": 63.8,
+   "cpe_within_60d": 4200,
+   "pct_60d": 67.4
+  },
+  {
+   "month": "2026-04",
+   "non_rejected": 5810,
+   "cpe_within_30d": 3739,
+   "pct_30d": 64.4,
+   "cpe_within_60d": 3874,
+   "pct_60d": 66.7
+  },
+  {
+   "month": "2026-05",
+   "non_rejected": 6936,
+   "cpe_within_30d": 3771,
+   "pct_30d": 54.4,
+   "cpe_within_60d": 3905,
+   "pct_60d": 56.3
+  },
+  {
+   "month": "2026-06",
+   "non_rejected": 7942,
+   "cpe_within_30d": 4264,
+   "pct_30d": 53.7,
+   "cpe_within_60d": 4299,
+   "pct_60d": 54.1
+  },
+  {
+   "month": "2026-07",
+   "non_rejected": 9770,
+   "cpe_within_30d": 4907,
+   "pct_30d": 50.2,
+   "cpe_within_60d": 5199,
+   "pct_60d": 53.2
+  },
+  {
+   "month": "2026-08",
+   "non_rejected": 12256,
+   "cpe_within_30d": 3793,
+   "pct_30d": 30.9,
+   "cpe_within_60d": 4079,
+   "pct_60d": 33.3
+  },
+  {
+   "month": "2026-09",
+   "non_rejected": 14928,
+   "cpe_within_30d": 4664,
+   "pct_30d": 31.2,
+   "cpe_within_60d": 4873,
+   "pct_60d": 32.6
+  },
+  {
+   "month": "2026-10",
+   "non_rejected": 17052,
+   "cpe_within_30d": 4943,
+   "pct_30d": 29.0,
+   "cpe_within_60d": null,
+   "pct_60d": null
+  }
+ ],
+ "C_enrichment_output": [
+  {
+   "month": "2026-01",
+   "cves_first_given_cpe": 3649
+  },
+  {
+   "month": "2026-02",
+   "cves_first_given_cpe": 3737
+  },
+  {
+   "month": "2026-03",
+   "cves_first_given_cpe": 4089
+  },
+  {
+   "month": "2026-04",
+   "cves_first_given_cpe": 4336
+  },
+  {
+   "month": "2026-05",
+   "cves_first_given_cpe": 3619
+  },
+  {
+   "month": "2026-06",
+   "cves_first_given_cpe": 4284
+  },
+  {
+   "month": "2026-07",
+   "cves_first_given_cpe": 4570
+  },
+  {
+   "month": "2026-08",
+   "cves_first_given_cpe": 4900
+  },
+  {
+   "month": "2026-09",
+   "cves_first_given_cpe": 5047
+  },
+  {
+   "month": "2026-10",
+   "cves_first_given_cpe": 4855
+  },
+  {
+   "month": "2026-11",
+   "cves_first_given_cpe": 4369
+  }
+ ],
+ "D_epss_around_first_cpe": {
+  "rule": "first CPE at age >= 15 days; EPSS at day-8, day-1 and day+7 around the first-CPE date",
+  "n": 4753,
+  "median_epss_day_before": 0.0026,
+  "median_change_7d_before": 0.0,
+  "median_change_7d_after": 0.0,
+  "mean_change_7d_before": 0.00027,
+  "mean_change_7d_after": 0.00049,
+  "rose_0_01_or_more": {
+   "before": 5,
+   "after": 20
+  },
+  "fell_0_01_or_more": {
+   "before": 1,
+   "after": 4
+  },
+  "crossed_0_05_upward": {
+   "before": 4,
+   "after": 7
+  }
+ },
+ "D_cross_section": {
+  "rule": "non-rejected CVEs published Jul 1 - Sep 30, 2026; EPSS and CPE on 2026-11-07; confounded by NIST's priorities",
+  "without_cpe": {
+   "n": 22597,
+   "median_epss": 0.00357,
+   "at_or_above_0_05": 24,
+   "pct_at_or_above_0_05": 0.11
+  },
+  "with_cpe": {
+   "n": 14357,
+   "median_epss": 0.00356,
+   "at_or_above_0_05": 56,
+   "pct_at_or_above_0_05": 0.39
+  }
+ },
+ "E_backtest": {
+  "threshold": 0.05,
+  "kev_catalog_through": "2026-12-07",
+  "ssvc_source": "CISA Vulnrichment in the cvelist snapshot of Nov 8, 2026",
+  "crossers_without_cpe_jul10_nov6": {
+   "n": 108,
+   "later_in_kev": 6,
+   "kev_cves": [
+    "CVE-2021-27137",
+    "CVE-2026-111497",
+    "CVE-2026-48356",
+    "CVE-2026-50522",
+    "CVE-2026-63030",
+    "CVE-2026-71362"
+   ],
+   "ssvc_active": 6,
+   "ssvc_poc": 43,
+   "ssvc_none": 59,
+   "no_ssvc_record": 0,
+   "days_crossing_to_kev": [
+    2,
+    3,
+    4,
+    7,
+    31,
+    104
+   ],
+   "by_window": [
+    {
+     "from": "2026-07-10",
+     "to": "2026-08-08",
+     "n": 34,
+     "later_in_kev": 4
+    },
+    {
+     "from": "2026-08-09",
+     "to": "2026-09-07",
+     "n": 35,
+     "later_in_kev": 1
+    },
+    {
+     "from": "2026-09-08",
+     "to": "2026-10-07",
+     "n": 8,
+     "later_in_kev": 0
+    },
+    {
+     "from": "2026-10-08",
+     "to": "2026-11-06",
+     "n": 31,
+     "later_in_kev": 1
+    }
+   ],
+   "in_kev_or_ssvc_active": 6,
+   "got_cpe_anyway_by_dec_6": 22,
+   "median_days_crossing_to_cpe": 3.0
+  },
+  "one_time_load_nov7": {
+   "n": 443,
+   "later_in_kev": 0,
+   "kev_cves": [],
+   "ssvc_active": 0,
+   "ssvc_poc": 190,
+   "ssvc_none": 253,
+   "no_ssvc_record": 0,
+   "got_cpe_nov_8_to_dec_6": 1
+  },
+  "base_rate_stock_nov7": {
+   "n": 76217,
+   "added_to_kev_after_nov7": 15,
+   "caught_by_rule_before_listing": 0,
+   "public_under_2_days_at_listing": 0,
+   "rows": [
+    {
+     "cve": "CVE-2025-41450",
+     "published": "2025-05-08",
+     "kev_added": "2026-11-25",
+     "epss_day_before": 0.00965,
+     "epss_nov7": 0.00949,
+     "would_requeue_before_listing": false
+    },
+    {
+     "cve": "CVE-2025-42884",
+     "published": "2025-11-11",
+     "kev_added": "2026-11-20",
+     "epss_day_before": 0.00276,
+     "epss_nov7": 0.00276,
+     "would_requeue_before_listing": false
+    },
+    {
+     "cve": "CVE-2026-102895",
+     "published": "2026-11-04",
+     "kev_added": "2026-11-09",
+     "epss_day_before": 0.00331,
+     "epss_nov7": 0.00331,
+     "would_requeue_before_listing": false
+    },
+    {
+     "cve": "CVE-2026-103406",
+     "published": "2026-10-28",
+     "kev_added": "2026-11-25",
+     "epss_day_before": 0.00516,
+     "epss_nov7": 0.00516,
+     "would_requeue_before_listing": false
+    },
+    {
+     "cve": "CVE-2026-111560",
+     "published": "2026-11-02",
+     "kev_added": "2026-11-10",
+     "epss_day_before": 0.0106,
+     "epss_nov7": 0.00471,
+     "would_requeue_before_listing": false
+    },
+    {
+     "cve": "CVE-2026-111793",
+     "published": "2026-10-16",
+     "kev_added": "2026-11-10",
+     "epss_day_before": 0.00274,
+     "epss_nov7": 0.00241,
+     "would_requeue_before_listing": false
+    },
+    {
+     "cve": "CVE-2026-115731",
+     "published": "2026-11-03",
+     "kev_added": "2026-11-17",
+     "epss_day_before": 0.00366,
+     "epss_nov7": 0.00366,
+     "would_requeue_before_listing": false
+    },
+    {
+     "cve": "CVE-2026-116606",
+     "published": "2026-11-02",
+     "kev_added": "2026-11-10",
+     "epss_day_before": 0.01602,
+     "epss_nov7": 0.00728,
+     "would_requeue_before_listing": false
+    },
+    {
+     "cve": "CVE-2026-123158",
+     "published": "2026-11-05",
+     "kev_added": "2026-11-09",
+     "epss_day_before": 0.01014,
+     "epss_nov7": 0.00976,
+     "would_requeue_before_listing": false
+    },
+    {
+     "cve": "CVE-2026-123218",
+     "published": "2026-11-07",
+     "kev_added": "2026-11-09",
+     "epss_day_before": 0.00396,
+     "epss_nov7": 0.00396,
+     "would_requeue_before_listing": false
+    },
+    {
+     "cve": "CVE-2026-20320",
+     "published": "2026-08-19",
+     "kev_added": "2026-11-10",
+     "epss_day_before": 0.00385,
+     "epss_nov7": 0.00495,
+     "would_requeue_before_listing": false
+    },
+    {
+     "cve": "CVE-2026-61500",
+     "published": "2026-07-13",
+     "kev_added": "2026-11-30",
+     "epss_day_before": 0.02274,
+     "epss_nov7": 0.01908,
+     "would_requeue_before_listing": false
+    },
+    {
+     "cve": "CVE-2026-76466",
+     "published": "2026-10-21",
+     "kev_added": "2026-11-20",
+     "epss_day_before": 0.00417,
+     "epss_nov7": 0.00417,
+     "would_requeue_before_listing": false
+    },
+    {
+     "cve": "CVE-2026-90436",
+     "published": "2026-11-06",
+     "kev_added": "2026-11-18",
+     "epss_day_before": 0.01128,
+     "epss_nov7": 0.00567,
+     "would_requeue_before_listing": false
+    },
+    {
+     "cve": "CVE-2026-90817",
+     "published": "2026-09-20",
+     "kev_added": "2026-11-18",
+     "epss_day_before": 0.03749,
+     "epss_nov7": 0.03749,
+     "would_requeue_before_listing": false
+    }
+   ]
+  }
+ },
+ "F_cpe_in_cve_record": {
+  "window_oct8_nov7_feeds": {
+   "without_nvd_cpe": 13240,
+   "found_in_cvelist": 13240,
+   "cna_cpes": 1432,
+   "cisa_adp_cpes": 0,
+   "either": 1432,
+   "pct_either": 10.8
+  },
+  "stock_nov7": {
+   "without_nvd_cpe": 76217,
+   "found_in_cvelist": 76217,
+   "cna_cpes": 6165,
+   "cisa_adp_cpes": 3403,
+   "either": 9566,
+   "pct_either": 12.6
+  }
+ },
+ "G_volume_by_source": {
+  "monthly_non_rejected": {
+   "2026-01": 4302,
+   "2026-02": 4616,
+   "2026-03": 6234,
+   "2026-04": 5810,
+   "2026-05": 6936,
+   "2026-06": 7942,
+   "2026-07": 9770,
+   "2026-08": 12256,
+   "2026-09": 14928,
+   "2026-10": 17052
+  },
+  "rise_jan_to_oct": 12750,
+  "top_sources_by_rise": [
+   {
+    "source": "disclosure@vulncheck.com",
+    "name": null,
+    "jan": 467,
+    "oct": 2473,
+    "rise": 2006,
+    "pct_of_rise": 15.7
+   },
+   {
+    "source": "secure@microsoft.com",
+    "name": null,
+    "jan": 125,
+    "oct": 1475,
+    "rise": 1350,
+    "pct_of_rise": 10.6
+   },
+   {
+    "source": "secalert_us@oracle.com",
+    "name": null,
+    "jan": 66,
+    "oct": 1078,
+    "rise": 1012,
+    "pct_of_rise": 7.9
+   },
+   {
+    "source": "security-advisories@github.com",
+    "name": null,
+    "jan": 639,
+    "oct": 1537,
+    "rise": 898,
+    "pct_of_rise": 7.0
+   },
+   {
+    "source": "416baaa9-dc9f-4396-8d5f-8c081fb06d67",
+    "name": null,
+    "jan": 246,
+    "oct": 1051,
+    "rise": 805,
+    "pct_of_rise": 6.3
+   },
+   {
+    "source": "chrome-cve-admin@google.com",
+    "name": "Chrome",
+    "jan": 12,
+    "oct": 732,
+    "rise": 720,
+    "pct_of_rise": 5.6
+   },
+   {
+    "source": "contact@wpscan.com",
+    "name": null,
+    "jan": 18,
+    "oct": 566,
+    "rise": 548,
+    "pct_of_rise": 4.3
+   },
+   {
+    "source": "audit@patchstack.com",
+    "name": null,
+    "jan": 555,
+    "oct": 1071,
+    "rise": 516,
+    "pct_of_rise": 4.0
+   }
+  ]
+ }
+}

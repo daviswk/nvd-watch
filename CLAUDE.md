@@ -52,6 +52,17 @@ Branch `trim-recommendations`; the brief draft is `brief/brief.md`.
 - **`site/brief.pdf` is rendered from `brief/brief.md`** (styled by `brief/brief.css`; three pages, about 1,380 words). Re-render it whenever the brief changes; the page's "Policy brief" button links to it.
 - Build with `SITE_URL` set (it is in `.env`), or the static citation loses its URL.
 
+## Decided Dec 7 after the Dec 7 red team (supersedes conflicting lines above and below)
+Full record: `docs/red-team-dec7-response.md`; numbers: `scripts/research/redteam_dec7.py` → `data/processed/redteam_dec7.json` (the build needs this file).
+- **Fixed-age coverage leads in the brief:** CPE within 30 days of publication was 64.4% for April 2026 and 29.0% for October (first CPE from NVD change history). The weekly 30-day share (22.6% → 11.6%) is a queue snapshot. Measured once; not yet in the weekly pipeline, so the front page still shows the weekly share.
+- **NIST's output held:** 3,619–5,047 CVEs first given CPE a month in 2026. Volume leads "why now" (4,302 → 17,052 non-rejected a month, January to October); the kernel CNA is 6.3% of the rise.
+- **The re-check's measured benefit is small:** 6 of 108 past candidates later reached KEV; 0 of the 15 stock CVEs listed Nov 8 – Dec 7 had reached 0.05. Say "safety net" and "yield outside KEV unproven". Drop rule (our proposal): under 1 in 50 after four quarters.
+- **"About half before and after the triage" is retired.** Say "the gap predates the triage; the triage made waiting the stated policy".
+- **Definitions are versioned** (v3 since Dec 7, frozen for the brief; `DEFINITIONS_VERSION` in `build_site.py`). Never "cannot drift".
+- **The brief cites `site/snapshots/2026-11-07/`** (written by `build_site.write_snapshot`). Readiness and KEV-goal figures carry 95% Wilson intervals.
+- **`build_site.py` now also writes the front page's numbers into `site/index.html`** (`fill_front_page`); the page is otherwise hand-written.
+- **Who is hurt:** name tools from their documentation (Dependency-Check wholly on CPE; Grype, Dependency-Track, Defender partly). No published evidence that named organizations missed vulnerabilities; do not claim it.
+
 ## The five quarterly metrics (revised Nov 8; superseded Dec 7 by the three above)
 1. Pre-KEV readiness: share of KEV additions public before listing that had CPE before listing, at ≥ 1 and ≥ 7 days public.
 2. CPE coverage by publication-month cohort (any source; NIST-sourced), by observable tier: KEV status and NVD status.

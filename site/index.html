@@ -6,6 +6,13 @@
 <title>NVD Watch · Weekly scorecard of the U.S. vulnerability warning system</title>
 <meta name="description" content="One month of new vulnerabilities, one dot each: how many carry scanner-matchable product data (CPE) from the NIST National Vulnerability Database, how the CISA KEV listing gates it, and what a published re-check rule would cost. The full scorecard, with tables, definitions and sources, is one click away.">
 <meta name="author" content="William K. Davis">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NVD Watch: a weekly scorecard of the U.S. vulnerability warning system">
+<meta property="og:description" content="How many new vulnerabilities carry scanner-matchable product data (CPE) from NIST, how the CISA KEV listing gates it, and what a published re-check rule would cost.">
+<meta property="og:url" content="https://daviswk.github.io/nvd-watch/">
+<meta property="og:image" content="https://daviswk.github.io/nvd-watch/og.png">
+<meta property="og:image:alt" content="Chart: share of CVEs with CPE and share Not Scheduled, by publication month.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
@@ -97,7 +104,7 @@
 <noscript><div class="nojs"><p>This page draws one dot for each new vulnerability and needs JavaScript and WebGL. The same findings, in text and tables, are on the <a href="scorecard.html">NVD Watch scorecard</a>.</p></div></noscript>
 
 <div class="progress" aria-hidden="true"></div>
-<canvas class="stage" aria-hidden="true"></canvas>
+<canvas class="stage" role="img" aria-label="3D view: one dot for each CVE published in the window, stacked in towers by NVD status. Dots with CPE are teal. Every count it shows is in the text of this page."></canvas>
 <div class="tower-labels" aria-hidden="true"></div>
 <header>
   <a class="brand" href="./">NVD Watch <span>· weekly scorecard of the U.S. vulnerability warning system</span></a>
@@ -109,54 +116,54 @@
   <li><a href="#fix" data-ch="3"><span class="n">3</span><span class="t">The fix</span></a></li>
   <li><a href="#act" data-ch="4"><span class="n">4</span><span class="t">Who should act</span></a></li>
 </ol>
-<p class="nogl" hidden>This browser cannot draw the 3D view (WebGL is off or unavailable). Every figure is still in the text as you scroll, and the <a href="scorecard.html">scorecard</a> has the tables.</p>
+<p class="nogl" hidden>This browser cannot draw the 3D view (WebGL is off or unavailable). Every figure is still in the text as you scroll, and the <a href="scorecard.html">scorecard</a> has the tables.<img src="coverage_by_month.svg" alt="Chart: share of CVEs with CPE and share Not Scheduled, by publication month." style="display:block;width:100%;margin-top:10px"></p>
 <div class="scrollhint" aria-hidden="true">Scroll to sort every CVE</div>
 
 <main>
   <section class="step hero"><div class="copy">
-    <p class="kicker">Week ending <span data-fill="week"></span> · CVEs published <span data-fill="window"></span></p>
-    <h1><span class="fig" data-count="pct_cpe"></span>of <span data-fill="live"></span> new CVEs can be matched by a scanner.</h1>
+    <p class="kicker">Week ending <span data-fill="week">Dec 7, 2026</span> · CVEs published <span data-fill="window">Nov 7, 2026 to Dec 7, 2026</span></p>
+    <h1><span class="fig" data-count="pct_cpe">11.6%</span>of <span data-fill="live">18,798</span> new CVEs can be matched by a scanner.</h1>
     <p>The rest reach defenders without CPE, the product identifier vulnerability scanners match on. NIST prioritizes by who uses the software, or confirmed attacks.</p>
-    <p class="fix">We propose one rule: <b>re-check the rest when attack signals rise.</b> Up to <span data-fill="requeue"></span> CVEs a month, <span data-fill="share_peak"></span> of NIST's peak output, roughly <span data-fill="cost"></span> a year.</p>
+    <p class="fix">We propose one rule: <b>re-check the rest when attack signals rise.</b> Up to <span data-fill="requeue">36</span> CVEs a month, <span data-fill="share_peak">0.7%</span> of NIST's peak output, roughly <span data-fill="cost">$39K</span> a year.</p>
     <div class="actions"><a class="btn primary" href="scorecard.html">Read the scorecard</a><a class="btn" href="brief.pdf">Policy brief (PDF)</a></div>
   </div></section>
 
   <section class="step right" id="gap" data-ch="1"><div class="copy">
     <p class="kicker">1 · The gap</p>
     <h2>One dot per CVE, sorted by NVD status.</h2>
-    <p>Tower height is proportional to count. Teal dots carry CPE: <span data-fill="with_cpe"></span> of <span data-fill="live"></span>. The tallest tower is Not Scheduled, which has none.</p>
+    <p>Tower height is proportional to count. Teal dots carry CPE: <span data-fill="with_cpe">2,183</span> of <span data-fill="live">18,798</span>. The tallest tower is Not Scheduled, which has none.</p>
     <div class="legend" aria-hidden="true"><span><i style="background:var(--dot-ink)"></i>Has CPE</span><span><i style="background:#cdc5b8"></i>No CPE</span></div>
   </div></section>
 
   <section class="step" id="gate" data-ch="2"><div class="copy">
     <p class="kicker">2 · The gate</p>
-    <h2>Exploited ones get through: <em data-fill="kev"></em>.</h2>
+    <h2>Exploited ones get through: <em data-fill="kev">25 of 25</em>.</h2>
     <p>These are the window's CVEs that CISA lists as exploited. For software outside NIST's federal and critical-software priorities, a KEV listing is what unlocks CPE.</p>
-    <p>Defenders need CPE before the listing, not after. Of the <span data-fill="ready_of"></span> CVEs CISA listed in this window that were already public, <b data-fill="ready"></b> had CPE before the listing. Median publication-to-listing lag: <span data-fill="lag_first"></span>, <span data-fill="lag_last"></span>.</p>
+    <p>Defenders need CPE before the listing, not after. Of the <span data-fill="ready_of">35</span> CVEs CISA listed in this window that were already public, <b data-fill="ready">9</b> had CPE before the listing. Median publication-to-listing lag: <span data-fill="lag_first">4 days (2023)</span>, <span data-fill="lag_last">6 days (2026 to date)</span>.</p>
     <p class="src">Readiness counts listings in the window of any publication year, a different group from the dots. NVD CVE Change History; CISA KEV.</p>
   </div></section>
 
   <section class="step right" id="fix" data-ch="3"><div class="copy">
     <p class="kicker">3 · The fix</p>
-    <h2>Re-check <em data-fill="requeue"></em> a month.</h2>
-    <p>Re-queue a set-aside CVE when its EPSS score crosses <span data-fill="t_pct"></span>: <span data-fill="one_time"></span> CVEs once, then at most <span data-fill="requeue"></span> a month. That is <span data-fill="share_peak"></span> of NIST's peak monthly output, roughly <span data-fill="cost"></span> a year.</p>
-    <p class="src">Volume: our count of CVEs without CPE that crossed EPSS <span data-fill="t_pct"></span>, the highest of four months (<span data-fill="requeue_range"></span>), measured <span data-fill="rq_measured"></span>. Peak output: Commerce OIG. Cost: 45 analyst-minutes at $120 an hour, an assumption.</p>
+    <h2>Re-check <em data-fill="requeue">36</em> a month.</h2>
+    <p>Re-queue a set-aside CVE when its EPSS score crosses <span data-fill="t_pct">5%</span>: <span data-fill="one_time">443</span> CVEs once, then at most <span data-fill="requeue">36</span> a month. That is <span data-fill="share_peak">0.7%</span> of NIST's peak monthly output, roughly <span data-fill="cost">$39K</span> a year.</p>
+    <p class="src">Volume: our count of CVEs without CPE that crossed EPSS <span data-fill="t_pct">5%</span>, the highest of four months (<span data-fill="requeue_range">11 to 36</span>), measured <span data-fill="rq_measured">Nov 7, 2026</span>. Peak output: Commerce OIG. Cost: 45 analyst-minutes at $120 an hour, an assumption.</p>
   </div></section>
 
   <section class="step act" id="act" data-ch="4"><div class="copy">
     <p class="kicker">4 · Who should act</p>
     <h2>Two stakeholders, one rule, three numbers.</h2>
     <ul class="ruled">
-      <li><b>NIST</b> · Adopt a daily EPSS <span data-fill="t_pct"></span> re-check that moves any CVE without CPE into the KEV queue under the existing one-business-day goal. Pass through CPE that CNAs already supply, and assign provisional CPE where the vendor and product exactly match the CPE dictionary. Publish three metrics quarterly.</li>
+      <li><b>NIST</b> · Adopt a daily EPSS <span data-fill="t_pct">5%</span> re-check that moves any CVE without CPE into the KEV queue under the existing one-business-day goal. Pass through CPE that CNAs already supply, and assign provisional CPE where the vendor and product exactly match the CPE dictionary. Publish three metrics quarterly.</li>
       <li><b>Congress</b> · Commerce-Justice-Science report language directing NIST to publish the metrics, and the metrics as the yardstick for the GAO review requested in June 2025. No new money.</li>
     </ul>
     <h3>Three quarterly metrics</h3>
     <ol class="ruled">
-      <li>Pre-KEV readiness: this window, <span data-fill="ready"></span> of <span data-fill="ready_of"></span> (KEV goal: <span data-fill="goal"></span>).</li>
+      <li>Pre-KEV readiness: this window, <span data-fill="ready">9</span> of <span data-fill="ready_of">35</span> (KEV goal: <span data-fill="goal">43 of 45</span>).</li>
       <li>CPE coverage by publication month.</li>
       <li>Re-queues and their hit rate.</li>
     </ol>
-    <p class="src" style="margin-top:14px">NVD API 2.0, CISA KEV, FIRST EPSS, Commerce OIG-26-020-I; pulled <span data-fill="pulled"></span>. Each dot is one CVE; its place inside a tower is arbitrary. <a href="scorecard.html">Definitions, sources and a citation are on the scorecard.</a></p>
+    <p class="src" style="margin-top:14px">NVD API 2.0, CISA KEV, FIRST EPSS, Commerce OIG-26-020-I; pulled <span data-fill="pulled">Dec 7, 2026</span>. Each dot is one CVE; its place inside a tower is arbitrary. <a href="scorecard.html">Definitions, sources and a citation are on the scorecard.</a></p>
   </div></section>
 </main>
 
