@@ -36,10 +36,27 @@ STALE_AFTER_DAYS = 10
 # pull date, so the "freeze" moved every week). When a definition changes, move this date and add the change
 # to the "Changes" paragraph under Definitions in site/template.html.
 DEFINITIONS_FROZEN = "2026-12-07"
+BRIEF_PULL = "2026-11-07"     # the pull the policy brief cites; kept as site/snapshots/<pull>/
+DEFINITIONS_VERSION = 3   # v1 Nov 7, v2 Nov 8-9, v3 Dec 7, 2026; a change to any definition takes a new number
 
 
 def fmt_int(n):
     return f"{int(n):,}"
+
+
+def wilson(x, n, z=1.96):
+    """95% Wilson score interval for x of n, as whole percentages (low, high)."""
+    if not n:
+        return None
+    p = x / n
+    mid = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / (1 + z * z / n)
+    return round(100 * max(0, mid - half)), round(100 * min(1, mid + half))
+
+
+def ci_text(x, n):
+    w = wilson(x, n)
+    return f"95% interval {w[0]}% to {w[1]}%" if w else "no listings to score"
 
 
 def fmt_pct(x, digits=1):
@@ -125,6 +142,10 @@ def kev_lag_figure(lag):
         parts[-1] = f"{med[years[-1]]:g} so far in {years[-1]}"
     listed = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + ", and " + parts[-1]
     sentence = f"By our count, the median lag from CVE publication to a KEV listing was {listed}."
+    y1 = years[-1]
+    earlier = ", ".join(f"{med[y]:g} in {y}" for y in years[:-1])
+    lede = (f"That listing took a median of {days(med[y1])} from publication {'so far in' if partial else 'in'} {y1}"
+            + (f" ({earlier})" if earlier else "") + ", and it comes after attacks have begun.")
     note = f"{years[-1]} is through {through_md}." if partial else ""
     old = lag.get("by_year_published_2022_plus")
     if not old:
@@ -133,7 +154,7 @@ def kev_lag_figure(lag):
     note += (f" Counting every CVE published since 2022, the rule this chart used until December 7, 2026, "
              f"the medians are {', '.join(olds[:-1])} and {olds[-1]} days: that rule admits older CVEs each year, "
              f"which lifts the median.")
-    return svg, sentence, note.strip()
+    return svg, sentence, note.strip(), lede
 
 
 def kev_lag_in_window(k):
@@ -199,12 +220,131 @@ def kev_tokens(ke):
         "ke_l_sameday": fmt_int(kl["kev_cves"] - kl["public_before_kev"]),
         "ke_l_pretriage": fmt_int(kl["public_before_kev"] - kl["triage_public_before_kev"]),
         "ke_l_ready": fmt_int(kl["triage_cpe_before_kev"]),
+        "ke_l_ready_ci": ci_text(kl["triage_cpe_before_kev"], kl["triage_public_before_kev"]),
+        "ke_l_goal_ci": ci_text(kl["within_one_business_day"], resolved),
         "ke_l_after_phrase": f"{'Another' if not_yet else 'The other'} {fmt_int(after)}",
         "ke_l_not_yet": (f" The remaining {fmt_int(not_yet)} {'has' if not_yet == 1 else 'have'} no CPE yet."
                          if not_yet else ""),
         "ke_l_2h": fmt_int(kl["triage_cpe_within_2h_of_kev"]),
         "ke_l_maxwait": fmt_int(kl["max_days_public_without_cpe_until_kev"]),
     }
+
+
+def cpe_by_age_block():
+    """Section 1: share of each publication month's CVEs with CPE within 30 and 60 days of publication.
+    From data/processed/redteam_dec7.json (scripts/research/redteam_dec7.py; NVD change history). Measured
+    once, not rebuilt weekly; the block states its date."""
+    path = PROCESSED / "redteam_dec7.json"
+    if not path.exists():
+        sys.exit("data/processed/redteam_dec7.json missing; run scripts/research/redteam_dec7.py")
+    j = json.loads(path.read_text(encoding="utf-8"))
+    rows = j["B_cpe_by_age"]
+    month = lambda m: datetime.strptime(m, "%Y-%m").strftime("%B %Y")
+    best = max(rows, key=lambda r: r["pct_30d"])
+    last = rows[-1]
+    trs = "".join(
+        f'<tr><th scope="row">{month(r["month"])}</th><td class="num">{fmt_int(r["non_rejected"])}</td>'
+        f'<td class="num">{r["pct_30d"]}%</td><td class="num">{str(r["pct_60d"]) + "%" if r["pct_60d"] is not None else "not yet"}</td></tr>'
+        for r in rows)
+    out = [r["cves_first_given_cpe"] for r in j["C_enrichment_output"]]
+    return (
+        f'        <p><b>At a fixed age, the share fell by half during 2026.</b> The headline share is a queue snapshot: most CVEs in a '
+        f'30-day window are days old, so it swings from week to week. Judged at the same age, {best["pct_30d"]}% of CVEs published in '
+        f'{month(best["month"])} had CPE within 30 days of publication, and {last["pct_30d"]}% of those published in {month(last["month"])}. '
+        f'NIST first gave CPE to {fmt_int(min(out))} to {fmt_int(max(out))} CVEs a month in 2026, so its output held while volume '
+        f'grew (NVD change history to {fmt_date(j["history_through"])}; measured once, not refreshed weekly).</p>\n'
+        f'        <table class="data"><caption>Share of non-rejected CVEs with CPE within 30 and 60 days of publication</caption>'
+        f'<thead><tr><th scope="col">Published</th><th scope="col" class="num">CVEs</th><th scope="col" class="num">30 days</th>'
+        f'<th scope="col" class="num">60 days</th></tr></thead><tbody>{trs}</tbody></table>')
+
+
+def fill_front_page(summary, lag, rm, ke):
+    """Write the front page's numbers into site/index.html, so they show without JavaScript.
+
+    site/story.js fills the same [data-fill] elements at runtime from site/data/*.json; this repeats its
+    arithmetic at build time. The page stays hand-written: only the text inside those elements changes."""
+    short = lambda iso: f"{datetime.fromisoformat(iso[:10]):%b} {int(iso[8:10])}, {iso[:4]}"
+    monthly = [w["requeues"] for w in rm["monthly_flow"]["windows"]]
+    est = cm.outputs(max(monthly))
+    years = sorted(lag["by_year"])
+    kl = ke["listed_in_window"]
+    win = summary["window_utc"]
+    fills = {
+        "week": short(win[1]), "window": f"{short(win[0])} to {short(win[1])}",
+        "live": fmt_int(summary["cves_live"]), "with_cpe": fmt_int(summary["with_cpe_live"]),
+        "kev": f"{summary['in_kev_with_cpe']} of {summary['in_kev']}",
+        "ready": fmt_int(kl["triage_cpe_before_kev"]), "ready_of": fmt_int(kl["triage_public_before_kev"]),
+        "goal": f"{kl['within_one_business_day']} of {kl['kev_cves']}",
+        "lag_first": f"{lag['by_year'][years[0]]['median_days']:g} days ({years[0]})",
+        "lag_last": f"{lag['by_year'][years[-1]]['median_days']:g} days ({years[-1]} to date)",
+        "requeue": fmt_int(max(monthly)), "share_peak": est["capacity"], "cost": est["cost"],
+        "one_time": fmt_int(rm["one_time_load"][rm["threshold_key"]]),
+        "t_pct": f"{round(rm['threshold'] * 100)}%", "requeue_range": f"{min(monthly)} to {max(monthly)}",
+        "rq_measured": short(rm["measured_on"]), "pulled": short(summary["pulled_at_utc"]),
+    }
+    path = SITE / "index.html"
+    html = path.read_text(encoding="utf-8")
+    used = set(re.findall(r'data-fill="(\w+)"', html))
+    if used - set(fills):
+        sys.exit(f"site/index.html has data-fill keys the build cannot fill: {', '.join(sorted(used - set(fills)))}")
+    html = re.sub(r'(<(\w+)[^>]*\bdata-fill="(\w+)"[^>]*>)[^<]*(</\2>)', lambda m: m.group(1) + fills[m.group(3)] + m.group(4), html)
+    html = re.sub(r'(<(\w+)[^>]*\bdata-count="pct_cpe"[^>]*>)[^<]*(</\2>)',
+                  lambda m: f"{m.group(1)}{summary['pct_with_cpe_live']:.1f}%{m.group(3)}", html)
+    path.write_text(html, encoding="utf-8", newline="")
+
+
+def write_snapshot(pull):
+    """A permanent page for one pull: site/snapshots/<pull>/ with its figures and its two JSON files.
+
+    The brief cites the BRIEF_PULL snapshot, so its numbers stay checkable after the weekly page moves on.
+    Built from data/history/<pull>/ only; rebuilding writes the same page."""
+    src = ROOT / "data" / "history" / pull
+    s = json.loads((src / "summary.json").read_text())
+    kl = json.loads((src / "kev_enrichment.json").read_text())["listed_in_window"]
+    out = SITE / "snapshots" / pull
+    out.mkdir(parents=True, exist_ok=True)
+    for f in ("summary.json", "kev_enrichment.json"):
+        shutil.copy(src / f, out / f)
+    st = {x["api_status"]: x for x in s["statuses"]}
+    rows = [
+        ("Non-rejected CVEs published in the window", fmt_int(s["cves_live"])),
+        ("With CPE", f"{fmt_int(s['with_cpe_live'])} ({s['pct_with_cpe_live']}%)"),
+        ("Not Scheduled", f"{fmt_int(st['Deferred']['count'])} ({st['Deferred']['pct_of_live']}%)"),
+        ("With any CVSS score", f"{s['pct_with_any_cvss_live']}%"),
+        ("CNA names a product", f"{s['pct_cna_names_product_live']}%"),
+        ("CNA names a product, no CPE", f"{s['pct_cna_product_but_no_cpe_live']}%"),
+        ("KEV additions in the window with CPE within one business day",
+         f"{kl['within_one_business_day']} of {kl['kev_cves']} ({ci_text(kl['within_one_business_day'], kl['kev_cves'])})"),
+        ("Pre-KEV readiness: public before listing, had CPE before it",
+         f"{kl['triage_cpe_before_kev']} of {kl['triage_public_before_kev']} "
+         f"({ci_text(kl['triage_cpe_before_kev'], kl['triage_public_before_kev'])})"),
+    ]
+    w0, w1 = (fmt_date(x[:10]) for x in s["window_utc"])
+    body = "\n".join(f'      <tr><th scope="row">{a}</th><td class="num">{b}</td></tr>' for a, b in rows)
+    (out / "index.html").write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVD Watch · Snapshot of {fmt_date(pull)}</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>table {{ border-collapse: collapse; margin: 20px 0; }} th, td {{ text-align: left; padding: 8px 16px 8px 0; border-bottom: 1px solid #ddd; font-weight: 400; vertical-align: top; }}</style>
+</head>
+<body>
+<main class="wrap" style="max-width:760px;padding:40px 24px">
+  <p class="product">NVD Watch <span>· Snapshot</span></p>
+  <h1>Data pulled {fmt_date(pull)}</h1>
+  <p>This page does not change. It holds the figures the policy brief cites, for CVEs published {w0} to {w1}, under definitions version {DEFINITIONS_VERSION}. The <a href="../../scorecard.html">scorecard</a> shows the current week; its figures differ.</p>
+  <table>
+    <tbody>
+{body}
+    </tbody>
+  </table>
+  <p class="note">Intervals are 95% Wilson score intervals. Files: <a href="summary.json">summary.json</a>, <a href="kev_enrichment.json">kev_enrichment.json</a> (one row per KEV CVE). Method and definitions: the <a href="../../scorecard.html#definitions">scorecard</a>. Code: <a href="https://github.com/daviswk/nvd-watch">github.com/daviswk/nvd-watch</a>.</p>
+</main>
+</body>
+</html>
+""", encoding="utf-8")
 
 
 def load_csv_if_current(summary):
@@ -352,7 +492,7 @@ def main():
     if not lag_path.exists():
         sys.exit("data/processed/kev_lag.json missing; run scripts/kev_lag.py before build_site.py")
     lag = json.loads(lag_path.read_text())
-    kev_lag_svg, kev_lag_sentence, kev_lag_through_note = kev_lag_figure(lag)
+    kev_lag_svg, kev_lag_sentence, kev_lag_through_note, kev_lag_lede = kev_lag_figure(lag)
 
     # Legacy share (scripts/kev_lag.py): of each year's KEV additions, the share NVD published 4+ years
     # before the listing. Latest year in full, earlier years for comparison, no trend verb.
@@ -432,6 +572,7 @@ def main():
         "epss_ge_001": fmt_int(tiers["ge_0.01"]),
         "epss_unscored_clause": epss_unscored_clause,
         "definitions_frozen": fmt_date(DEFINITIONS_FROZEN),
+        "definitions_version": str(DEFINITIONS_VERSION),
         "tte_median": "n/a" if tte["median_days"] is None else f"{tte['median_days']:g}",
         "tte_p90": "n/a" if tte["p90_days"] is None else f"{tte['p90_days']:g}",
         "tte_n": fmt_int(tte["n"]),
@@ -490,6 +631,8 @@ def main():
         **kev_tokens(ke),   # readiness (metric 1) and the KEV goal (metric 4): counts and sentences
         "kev_lag_svg": kev_lag_svg,
         "kev_lag_sentence": kev_lag_sentence,
+        "kev_lag_lede": kev_lag_lede,
+        "cpe_by_age_block": cpe_by_age_block(),
         "legacy_sentence": legacy_sentence,
         "kev_lag_through_note": kev_lag_through_note,
     }
@@ -507,6 +650,8 @@ def main():
     (SITE / "data" / "cost_model.json").write_text(json.dumps(cm.MODEL, indent=2))   # read by story.js
     shutil.copy(ke_path, SITE / "data" / "kev_enrichment.json")   # the per-CVE evidence behind metrics 1 and 4
     shutil.copy(rm_path, SITE / "data" / "recheck_measured.json")  # read by the story page
+    fill_front_page(summary, lag, rm, ke)
+    write_snapshot(BRIEF_PULL)
 
     # Keep each pull's figures, keyed by pull date, so week-to-week stability can be checked
     # (scripts/stability.py). Rebuilding from the same pull overwrites the same folder.
