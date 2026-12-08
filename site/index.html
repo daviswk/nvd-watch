@@ -27,7 +27,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
         <span class="label">Copy citation</span>
       </button>
-      <a class="btn" href="https://github.com/daviswk/nvd-watch/blob/main/brief/brief.md">
+      <a class="btn" href="brief.pdf">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg>
         Policy brief
       </a>
@@ -120,7 +120,7 @@
       <div>
         <h3>What the status table says</h3>
         <p><b>36.6% of new CVEs are Not Scheduled</b> (6,877 this window): NIST does not plan to enrich them. Another 23.6% are Awaiting Enrichment. None of these has CPE.</p>
-        <p><b>The gap is standardized identifiers, not product information.</b> CNAs name a real vendor and product for 96.3% of new CVEs. 84.7% of CVEs have that free-text product data and no CPE, so scanners that match on CPE still miss them.</p>
+        <p><b>The gap is standardized identifiers, not product information.</b> CNAs name a real vendor and product for 96.3% of new CVEs. 84.7% of CVEs have that free-text product data and no CPE, so scanners that match on CPE still miss them. Part of that needs no analyst: of the 13,207 CVEs without CPE in the November 7, 2026 pull, 3,849 (29.1%) either carried CPE supplied by the CNA or named a vendor and product that exactly match NIST's CPE dictionary (<a href="https://github.com/daviswk/nvd-watch/blob/main/data/processed/automated_mapping.json">automated_mapping.json</a>; measured once, not refreshed weekly).</p>
         
         <p><b>Time to enrichment, when it happens:</b> for the 2,158 CVEs enriched in this window, the median was 8.9 days after publication and the 90th percentile 21.9 days. <span class="note">Crude measure: last-modified minus published, counted only for CVEs already enriched, so slow cases are under-counted.</span></p>
         <h3>How this differs from the figures in circulation</h3>
