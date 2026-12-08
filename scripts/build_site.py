@@ -34,7 +34,7 @@ STALE_AFTER_DAYS = 10
 # The date a definition on the page last changed, not the pull date (until Nov 9, 2026 the page printed the
 # pull date, so the "freeze" moved every week). When a definition changes, move this date and add the change
 # to the "Changes" paragraph under Definitions in site/template.html.
-DEFINITIONS_FROZEN = "2026-11-09"
+DEFINITIONS_FROZEN = "2026-12-07"
 
 
 def fmt_int(n):
