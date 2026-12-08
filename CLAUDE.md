@@ -39,7 +39,20 @@ Full reasoning: `docs/red-team-nov7-response.md` §7; brief structure: `docs/bri
 - **Congress vehicle:** CJS appropriations report language plus the Thompson–Lofgren GAO request (June 6, 2025). RFI comments closed Oct 13, 2026; no NIST response as of Nov 8.
 - **EPSS v5 feature loss** stays an open hypothesis; the 12 unscored v5 KEV CVEs were one day old (timing).
 
-## The five quarterly metrics (revised Nov 8; freeze these definitions)
+## Decided Dec 7: the trim (supersedes conflicting lines above and below)
+Branch `trim-recommendations`; the brief draft is `brief/brief.md`.
+- **Two stakeholders: NIST and Congress.** The CISA asks (structured CNA product data, KEV listing lag) are cut from the page and the brief; the CNA route stays only as an alternative considered.
+- **NIST ask:** 1A automated day-0 CPE (kept, one sentence on the page and one bullet in the brief), 1B daily EPSS ≥ 0.05 re-check, 1C three quarterly metrics plus a status-category change log. The 0.10 comparison, tier counts, nvd@nist.gov counts and AI-assisted labelling are cut.
+- **Three metrics:** 1 pre-KEV readiness, reported with KEV goal compliance; 2 CPE coverage by publication month; 3 re-queues and hit rate. Time to enrichment is no longer a recommended metric (the page still shows it in section 1). The five-metric set below is superseded.
+- **The rule triggers on EPSS only.** LEV, SSVC and third-party triggers are gone from the page, with their definitions and the CSWP 41 and FedRAMP sources.
+- **PHP2Shell is off the page and out of the brief.**
+- **Brief data:** the Nov 7 pull (`data/history/2026-11-07/`), with ranges across the seven pulls to Dec 7 where a figure swings (readiness 21–43%, 19 of 58 in the union; KEV goal 90–97%; coverage 22.6% → 11.6%). No `brief-v1` tag exists.
+- **KEV lag uses a fixed age limit:** CVEs published in the listing year or the year before (`kev_lag.json` `by_year`): 4 → 6 → 7 → 6 days, 2026 to Dec 7 (7 to Nov 6, the brief's figure). The published-2022+ rule (4 → 7 → 10 → 8) admits older CVEs each year, so about half its rise is construction; it is kept as `by_year_published_2022_plus` and shown in the chart caption. Check 3 in `scripts/research/brief_checks.py`.
+- **The page's "Changes" paragraph is append-only:** add an entry, never remove one.
+- **`site/brief.pdf` is rendered from `brief/brief.md`** (styled by `brief/brief.css`; three pages, about 1,380 words). Re-render it whenever the brief changes; the page's "Policy brief" button links to it.
+- Build with `SITE_URL` set (it is in `.env`), or the static citation loses its URL.
+
+## The five quarterly metrics (revised Nov 8; superseded Dec 7 by the three above)
 1. Pre-KEV readiness: share of KEV additions public before listing that had CPE before listing, at ≥ 1 and ≥ 7 days public.
 2. CPE coverage by publication-month cohort (any source; NIST-sourced), by observable tier: KEV status and NVD status.
 3. Median and 90th-percentile time to enrichment, by the same observable tiers.
@@ -75,7 +88,7 @@ RogoLabs (Jerry Gamblin, https://rogolabs.net) publishes free, open-source CVE t
 - **SADP Tracker** (https://rogolabs.github.io/SADP-Tracker/index.html): the CVE Program's Supplier ADP pilot. Siemens (from Apr 14, 2026) and Red Hat (from Jun 30, 2026) have added affected-product data to 3,349 unique CVEs (3,391 records) as of Nov 7, 2026. A partial, non-NIST path to product data; it fills CVE's `affected` field, not CPE.
 
 ## Known open items
-- **Page text behind the Nov 8 decisions (found Nov 9, wording is Will's to decide; not changed):** section 3 "The rule" still triggers on LEV, SSVC and third-party reports next to "well under one percent" (`trigger_table.json`: SSVC 46.1% of peak, LEV 6.5%); both Congress rows lack CJS report language and keep the codification bill; PHP2Shell is still a "Worked example" that counts "nine days after the first attempt" and says "that listing is when CPE work begins"; metric 1 shows 10 of 23, where the frozen definition (no pre-triage exclusion) gives 11 of 24; 1A appears only in the section 4 NIST row.
+- **Page text behind the Nov 8 decisions (found Nov 9; on branch `trim-recommendations` only the metric 1 item is still open, where the page excludes CVEs with pre-triage CPE and the plain definition does not: 9 of 35 against 12 of 38 on Dec 7):** section 3 "The rule" still triggers on LEV, SSVC and third-party reports next to "well under one percent" (`trigger_table.json`: SSVC 46.1% of peak, LEV 6.5%); both Congress rows lack CJS report language and keep the codification bill; PHP2Shell is still a "Worked example" that counts "nine days after the first attempt" and says "that listing is when CPE work begins"; metric 1 shows 10 of 23, where the frozen definition (no pre-triage exclusion) gives 11 of 24; 1A appears only in the section 4 NIST row.
 - **KEV: goal met, readiness not (Nov 7 pull; Nov 8 and Nov 9 pulls: goal 29 of 30 with 1 pending, readiness still 10 of 23; the same 30 CVEs in both):** all 35 CVEs added to KEV Oct 8 – Nov 7 (any publication year) met the one-business-day goal or are pending, all by NIST. From Nov 9 a listed CVE with no CPE counts as a miss once more than one business day has passed (it used to stay pending). But of the 23 that were public before listing (and not enriched pre-triage), only 10 had CPE beforehand; several got it within minutes of the KEV event (`scripts/kev_enrichment.py`). "When defenders need it" = before the KEV listing. Keep readiness and the goal separate. At-risk example: CVE-2026-59774 (Gitea, Not Scheduled, EPSS 0.28, not confirmed exploited).
 - Coverage figures: our first pull (Nov 7, 2026, 30 days) shows 22.6% of non-rejected CVEs with CPE (Nov 8 pull: 22.3%; Nov 9 pull: 22.1%). The page now updates weekly, so cite figures with their pull date and take them from one `data/history/` folder; see `docs/data-notes.md`. Vendor figures (Volerion ≈50%, CSI 8.4%) are now context, not headline.
 - NVD API status values differ from display labels: API `Deferred` = "Not Scheduled", `Awaiting Analysis` = "Awaiting Enrichment", `Analyzed` = "Enriched". Use display labels on the page, API values in code.

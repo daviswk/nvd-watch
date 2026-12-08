@@ -34,7 +34,7 @@ STALE_AFTER_DAYS = 10
 # The date a definition on the page last changed, not the pull date (until Nov 9, 2026 the page printed the
 # pull date, so the "freeze" moved every week). When a definition changes, move this date and add the change
 # to the "Changes" paragraph under Definitions in site/template.html.
-DEFINITIONS_FROZEN = "2026-11-09"
+DEFINITIONS_FROZEN = "2026-12-07"
 
 
 def fmt_int(n):
@@ -125,7 +125,14 @@ def kev_lag_figure(lag):
     listed = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + ", and " + parts[-1]
     sentence = f"By our count, the median lag from CVE publication to a KEV listing was {listed}."
     note = f"{years[-1]} is through {through_md}." if partial else ""
-    return svg, sentence, note
+    old = lag.get("by_year_published_2022_plus")
+    if not old:
+        sys.exit("kev_lag.json has no by_year_published_2022_plus; re-run scripts/kev_lag.py")
+    olds = [f"{old[y]['median_days']:g}" for y in sorted(old)]
+    note += (f" Counting every CVE published since 2022, the rule this chart used until December 7, 2026, "
+             f"the medians are {', '.join(olds[:-1])} and {olds[-1]} days: that rule admits older CVEs each year, "
+             f"which lifts the median.")
+    return svg, sentence, note.strip()
 
 
 def kev_lag_in_window(k):
@@ -271,8 +278,7 @@ def main():
         f"{rq_lo} to {rq_hi} a month crossed {t_pct} before they had CPE, in four 30-day windows from "
         f"{fmt_date(win[0]['from'])} to {fmt_date(win[-1]['to'])} (NVD change history included). {old_n} of the "
         f"{old_of} that were still without CPE had been published more than 90 days before crossing. "
-        f"The default below is the highest month. The count leaves out the LEV, SSVC and third-party triggers, "
-        f"which would add to it, and covers five months under one EPSS model (v5, from June 15, 2026)."
+        f"The default below is the highest month. The count covers five months under one EPSS model (v5, from June 15, 2026)."
     )
 
     # Orphaned CVEs (scripts/research/osv_orphans.py): no CPE and no open package advisory in OSV.
