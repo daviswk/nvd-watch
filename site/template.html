@@ -109,7 +109,7 @@
             <tr class="total"><th scope="row">All, excluding Rejected</th><td class="num" data-label="CVEs">{{n_live}}</td><td class="num" data-label="Share">100%</td><td class="num" data-label="With CPE">{{pct_cpe_live}}</td><td class="num" data-label="CNA names a product">{{pct_cna_live}}</td></tr>
 {{orphan_row}}
           </tbody>
-          <tfoot><tr><td colspan="5">Status labels are NIST's display names; the API value is shown beneath each. "CNA names a product" means the CNA's own record gives a real vendor and product name in free text, which is not a CPE identifier. "No open package advisory": no advisory in any package ecosystem that OSV aggregates (GitHub, PyPI, npm, Go, Debian, Ubuntu, Red Hat and others) lists the CVE, so neither CPE nor a package name lets a scanner match it.</td></tr></tfoot>
+          <tfoot><tr><td colspan="5">Status labels are NIST's display names; the API value is shown beneath each. "CNA names a product" means the CNA's own record gives a real vendor and product name in free text, which is not a CPE identifier.{{orphan_foot}}</td></tr></tfoot>
         </table>
       </div>
       <div>

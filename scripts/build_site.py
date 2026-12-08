@@ -284,7 +284,7 @@ def main():
     # Orphaned CVEs (scripts/research/osv_orphans.py): no CPE and no open package advisory in OSV.
     # A research run over ~3 GB of OSV exports, not part of the weekly pull, so it is shown only while it
     # describes the same window as summary.json; after a new pull the row and its paragraph drop out.
-    orphan_row = orphan_para = osv_source_li = ""
+    orphan_row = orphan_para = orphan_foot = osv_source_li = ""
     op_path = PROCESSED / "osv_orphans.json"
     if op_path.exists():
         op = json.loads(op_path.read_text())
@@ -301,6 +301,9 @@ def main():
                 "</tr>"
             )
             ns = op["without_cpe_by_status"].get("Deferred")
+            orphan_foot = (' "No open package advisory": no advisory in any package ecosystem that OSV aggregates '
+                           "(GitHub, PyPI, npm, Go, Debian, Ubuntu, Red Hat and others) lists the CVE, so neither CPE nor "
+                           "a package name lets a scanner match it.")
             orphan_para = (
                 "<p><b>Package advisories fill only part of the gap.</b> Of the "
                 f"{fmt_int(nc['n'])} CVEs without CPE, {fmt_int(nc['language'])} appear in an open-source package "
@@ -437,6 +440,7 @@ def main():
         "status_rows": status_rows(summary["statuses"]),
         "orphan_row": orphan_row,
         "orphan_para": orphan_para,
+        "orphan_foot": orphan_foot,
         "stale_notice": stale_notice,
         "site_url_line": site_url_line,
         "requeue_default": fmt_int(requeue_default),

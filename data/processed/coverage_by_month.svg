@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" font-family="sans-serif" font-size="10">
+<svg xmlns="http://www.w3.org/2000/svg" width="804" height="360" viewBox="0 0 804 360" font-family="sans-serif" font-size="10">
 <text x="40" y="12" font-size="12">Share of CVEs with CPE now (bars) and Not Scheduled now (dots), by NVD publication month. Snapshot Nov 8, 2026.</text>
 <line x1="40" x2="760" y1="320.0" y2="320.0" stroke="#ddd"/><text x="5" y="323.0">0%</text>
 <line x1="40" x2="760" y1="245.0" y2="245.0" stroke="#ddd"/><text x="5" y="248.0">25%</text>

@@ -1,7 +1,7 @@
 # Re-check, Then Measure: Closing the Product-Data Gap in the National Vulnerability Database
 
 *Policy brief · William Davis, Pardee RAND Graduate School · December 2026*  
-*Data: NVD Watch pull of November 7, 2026 (`data/history/2026-11-07/`), with ranges across seven pulls to December 7. The live site's figures will differ.*
+*Data: NVD Watch pull of November 7, 2026 ([data/history/2026-11-07](https://github.com/daviswk/nvd-watch/tree/main/data/history/2026-11-07)), with ranges across seven pulls to December 7. The live site's figures will differ.*
 
 ## Bottom line
 
@@ -73,7 +73,7 @@ NVD Watch already computes these from public APIs, so publishing them costs NIST
 ### Notes
 
 1. Commerce OIG, OIG-26-020-I.
-2. Google Threat Intelligence Group, September 30, 2026 (vendor); RAND RR-A3892-2. Disclosure: the agent tested was Claude Code; this brief used AI assistance (`docs/ai-collaboration-log.md`).
+2. Google Threat Intelligence Group, September 30, 2026 (vendor); RAND RR-A3892-2. Disclosure: the agent tested was Claude Code; this brief used AI assistance ([AI collaboration log](https://github.com/daviswk/nvd-watch/blob/main/docs/ai-collaboration-log.md)).
 3. 35 additions minus 6 listed on/before NVD publication day minus 6 enriched pre-triage = 23 (Nov 7). Weekly windows overlap.
 4. NVD stock on Nov 7, 2026 (76,217 CVEs without CPE, not in KEV); flow from four 30-day windows (Jul 10 – Nov 6). For scale only, OIG valued the routine re-scoring NIST stopped at ~$400K/year (disputed by NIST).
 5. CVEs published May–October 2026 with CPE on Nov 8: 3,970–5,424 a month, mean 4,523. A proxy: the feeds do not date CPE.

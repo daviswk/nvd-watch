@@ -108,7 +108,19 @@ pts.forEach((p, i) => {
 
 /* ---------- scene ---------- */
 const canvas = document.querySelector(".stage");
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+// No WebGL (off, blocked, or lost): hide the empty canvas and say so. The text steps are already filled in.
+const noWebGL = () => {
+  document.documentElement.classList.add("no-webgl");
+  document.querySelector(".nogl").hidden = false;
+};
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+} catch (e) {
+  noWebGL();
+  throw new Error("WebGL unavailable; the 3D view is replaced by a notice.");
+}
+canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); renderer.setAnimationLoop(null); noWebGL(); });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
