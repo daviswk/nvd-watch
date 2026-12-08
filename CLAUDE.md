@@ -48,7 +48,7 @@ Branch `trim-recommendations`; the brief draft is `brief/brief.md`.
 - **PHP2Shell is off the page and out of the brief.**
 - **Brief data:** the Nov 7 pull (`data/history/2026-11-07/`), with ranges across the seven pulls to Dec 7 where a figure swings (readiness 21–43%, 19 of 58 in the union; KEV goal 90–97%; coverage 22.6% → 11.6%). No `brief-v1` tag exists.
 - **The page's "Changes" paragraph is append-only:** add an entry, never remove one.
-- **`site/brief.pdf` is rendered from `brief/brief.md`** (styled by `brief/brief.css`; three pages, 1,250 words). Re-render it whenever the brief changes; the page's "Policy brief" button links to it.
+- **`site/brief.pdf` is rendered from `brief/brief.md`** (styled by `brief/brief.css`; three pages, about 1,380 words). Re-render it whenever the brief changes; the page's "Policy brief" button links to it.
 - Build with `SITE_URL` set (it is in `.env`), or the static citation loses its URL.
 
 ## The five quarterly metrics (revised Nov 8; superseded Dec 7 by the three above)

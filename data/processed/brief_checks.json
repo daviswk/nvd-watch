@@ -1,0 +1,289 @@
+{
+ "about": "brief_checks.py \u2014 four checks behind the Dec 7 brief revision. Research script, not part of the site build.",
+ "minutes": 45,
+ "rate": 120,
+ "check1_enrichment_output_proxies": {
+  "snapshot": "NVD yearly feeds downloaded 2026-11-08",
+  "cpe_by_publication_month_2026": [
+   {
+    "month": "2026-01",
+    "published": 4302,
+    "with_cpe": 2570
+   },
+   {
+    "month": "2026-02",
+    "published": 4616,
+    "with_cpe": 3048
+   },
+   {
+    "month": "2026-03",
+    "published": 6234,
+    "with_cpe": 4450
+   },
+   {
+    "month": "2026-04",
+    "published": 5810,
+    "with_cpe": 3955
+   },
+   {
+    "month": "2026-05",
+    "published": 6936,
+    "with_cpe": 3970
+   },
+   {
+    "month": "2026-06",
+    "published": 7942,
+    "with_cpe": 4392
+   },
+   {
+    "month": "2026-07",
+    "published": 9770,
+    "with_cpe": 5424
+   },
+   {
+    "month": "2026-08",
+    "published": 12256,
+    "with_cpe": 4135
+   },
+   {
+    "month": "2026-09",
+    "published": 14928,
+    "with_cpe": 4798
+   },
+   {
+    "month": "2026-10",
+    "published": 17052,
+    "with_cpe": 4421
+   }
+  ]
+ },
+ "check2_window_pulls": [
+  {
+   "pull": "2026-11-07",
+   "live": 17070,
+   "with_cpe": 3863,
+   "pct_cpe": 22.6,
+   "Analyzed": 3170,
+   "Deferred": 6967,
+   "Awaiting Analysis": 4187,
+   "Received": 1346,
+   "Undergoing Analysis": 709
+  },
+  {
+   "pull": "2026-11-08",
+   "live": 17035,
+   "with_cpe": 3795,
+   "pct_cpe": 22.3,
+   "Analyzed": 3103,
+   "Deferred": 6962,
+   "Awaiting Analysis": 4149,
+   "Received": 1423,
+   "Undergoing Analysis": 708
+  },
+  {
+   "pull": "2026-11-09",
+   "live": 16919,
+   "with_cpe": 3745,
+   "pct_cpe": 22.1,
+   "Analyzed": 3053,
+   "Deferred": 6739,
+   "Awaiting Analysis": 4003,
+   "Received": 1574,
+   "Undergoing Analysis": 860
+  },
+  {
+   "pull": "2026-11-16",
+   "live": 16101,
+   "with_cpe": 2758,
+   "pct_cpe": 17.1,
+   "Analyzed": 2064,
+   "Deferred": 5992,
+   "Awaiting Analysis": 4977,
+   "Received": 1279,
+   "Undergoing Analysis": 1099
+  },
+  {
+   "pull": "2026-11-23",
+   "live": 16185,
+   "with_cpe": 2476,
+   "pct_cpe": 15.3,
+   "Analyzed": 2223,
+   "Deferred": 6028,
+   "Awaiting Analysis": 4151,
+   "Received": 2909,
+   "Undergoing Analysis": 624
+  },
+  {
+   "pull": "2026-11-30",
+   "live": 15803,
+   "with_cpe": 2304,
+   "pct_cpe": 14.6,
+   "Analyzed": 2252,
+   "Deferred": 5836,
+   "Awaiting Analysis": 4438,
+   "Received": 2909,
+   "Undergoing Analysis": 317
+  },
+  {
+   "pull": "2026-12-07",
+   "live": 18798,
+   "with_cpe": 2183,
+   "pct_cpe": 11.6,
+   "Analyzed": 2158,
+   "Deferred": 6877,
+   "Awaiting Analysis": 4434,
+   "Received": 4681,
+   "Undergoing Analysis": 624
+  }
+ ],
+ "check3_kev_lag": {
+  "kev_through": "2026-11-06",
+  "by_year_added": {
+   "2023": {
+    "additions": 187,
+    "by_years_before_listing": {
+     "0": 127,
+     "1": 19,
+     "2": 15,
+     "3": 5,
+     "4+": 21
+    },
+    "page_rule_published_2022_plus": {
+     "n": 146,
+     "median_days": 4.0
+    },
+    "published_same_or_previous_year": {
+     "n": 146,
+     "median_days": 4.0
+    },
+    "listed_within_365_days": {
+     "n": 130,
+     "median_days": 5.0
+    },
+    "page_rule_share_published_2plus_years_before": 0.0
+   },
+   "2024": {
+    "additions": 186,
+    "by_years_before_listing": {
+     "0": 125,
+     "1": 19,
+     "2": 8,
+     "3": 12,
+     "4+": 22
+    },
+    "page_rule_published_2022_plus": {
+     "n": 152,
+     "median_days": 7.0
+    },
+    "published_same_or_previous_year": {
+     "n": 144,
+     "median_days": 6.0
+    },
+    "listed_within_365_days": {
+     "n": 134,
+     "median_days": 6.5
+    },
+    "page_rule_share_published_2plus_years_before": 5.3
+   },
+   "2025": {
+    "additions": 245,
+    "by_years_before_listing": {
+     "0": 165,
+     "1": 27,
+     "2": 12,
+     "3": 3,
+     "4+": 38
+    },
+    "page_rule_published_2022_plus": {
+     "n": 207,
+     "median_days": 10
+    },
+    "published_same_or_previous_year": {
+     "n": 192,
+     "median_days": 7.0
+    },
+    "listed_within_365_days": {
+     "n": 182,
+     "median_days": 8.0
+    },
+    "page_rule_share_published_2plus_years_before": 7.2
+   },
+   "2026": {
+    "additions": 285,
+    "by_years_before_listing": {
+     "0": 207,
+     "1": 32,
+     "2": 9,
+     "3": 6,
+     "4+": 31
+    },
+    "page_rule_published_2022_plus": {
+     "n": 257,
+     "median_days": 9
+    },
+    "published_same_or_previous_year": {
+     "n": 239,
+     "median_days": 7
+    },
+    "listed_within_365_days": {
+     "n": 230,
+     "median_days": 7.0
+    },
+    "page_rule_share_published_2plus_years_before": 7.0
+   }
+  }
+ },
+ "check4_threshold": {
+  "stock": 76217,
+  "epss_files": [
+   "2026-06-15",
+   "2026-11-07"
+  ],
+  "thresholds": {
+   "0.05": {
+    "one_time_load": 443,
+    "one_time_cost": 39870,
+    "stock_crossers_per_window_uncorrected": [
+     23,
+     30,
+     8,
+     25
+    ],
+    "cost_per_year_at_min_max_flow_uncorrected": [
+     8640,
+     32400
+    ],
+    "pre_kev_recall_all": [
+     22,
+     172
+    ],
+    "pre_kev_recall_v5": [
+     4,
+     51
+    ]
+   },
+   "0.02": {
+    "one_time_load": 1282,
+    "one_time_cost": 115380,
+    "stock_crossers_per_window_uncorrected": [
+     69,
+     152,
+     370,
+     161
+    ],
+    "cost_per_year_at_min_max_flow_uncorrected": [
+     74520,
+     399600
+    ],
+    "pre_kev_recall_all": [
+     32,
+     172
+    ],
+    "pre_kev_recall_v5": [
+     9,
+     51
+    ]
+   }
+  }
+ }
+}
