@@ -81,7 +81,7 @@
               <tr><th scope="row">Had CPE within one business day after it (NIST's goal)</th><td class="num"><b>43 of 45</b></td></tr>
             </tbody>
           </table>
-          The groups differ: readiness counts only CVEs that were already public, and not enriched before the April triage, when CISA listed them. Among CVEs not in KEV, 11.5% have CPE. By our count, the median lag from CVE publication to a KEV listing was 4 days in 2023, 7 in 2024, 10 in 2025, and 8 so far in 2026.</li>
+          The groups differ: readiness counts only CVEs that were already public, and not enriched before the April triage, when CISA listed them. Among CVEs not in KEV, 11.5% have CPE. By our count, the median lag from CVE publication to a KEV listing was 4 days in 2023, 6 in 2024, 7 in 2025, and 6 so far in 2026.</li>
         <li><b>The fix is small next to NIST's capacity.</b> A published rule to re-check CVEs without CPE when their EPSS score reaches 5% would re-queue 443 set-aside CVEs once, then 11 to 36 a month (our count, November 7, 2026): at most 0.7% of the roughly 5,000 CVEs a month NIST has processed at its peak. For scale: that is a fraction of the routine re-scoring NIST stopped in April 2026, which the Commerce Inspector General valued at about $400,000 a year.</li>
       </ul>
       <h2 id="h-rec" style="margin-top:30px">What we recommend</h2>
@@ -141,23 +141,23 @@
         <figure class="chart">
           <svg viewBox="0 0 560 190" role="img" aria-labelledby="chart-title chart-desc">
             <title id="chart-title">Median CVE-to-KEV lag by year</title>
-            <desc id="chart-desc">2023: 4 days. 2024: 7 days. 2025: 10 days. 2026 to December 4: 8 days. Computed by NVD Watch from the CISA KEV feed and NVD publication dates.</desc>
+            <desc id="chart-desc">2023: 4 days. 2024: 6 days. 2025: 7 days. 2026 to December 7: 6 days. Computed by NVD Watch from the CISA KEV feed and NVD publication dates.</desc>
             <g class="lbl">
               <text x="0" y="36">2023</text><text x="0" y="74">2024</text><text x="0" y="112">2025</text><text x="0" y="150">2026</text>
             </g>
             <line class="axis" x1="60" y1="12" x2="60" y2="166"/>
-            <rect class="bar" x="60" y="20" width="120" height="24"/><text class="val" x="188" y="37">4 days</text>
-            <rect class="bar" x="60" y="58" width="210" height="24"/><text class="val" x="278" y="75">7 days</text>
-            <rect class="bar" x="60" y="96" width="300" height="24"/><text class="val" x="368" y="113">10 days</text>
-            <rect class="bar" x="60" y="134" width="240" height="24"/><text class="val" x="308" y="151">8 days</text>
+            <rect class="bar" x="60" y="20" width="171" height="24"/><text class="val" x="239" y="37">4 days</text>
+            <rect class="bar" x="60" y="58" width="257" height="24"/><text class="val" x="325" y="75">6 days</text>
+            <rect class="bar" x="60" y="96" width="300" height="24"/><text class="val" x="368" y="113">7 days</text>
+            <rect class="bar" x="60" y="134" width="257" height="24"/><text class="val" x="325" y="151">6 days</text>
           </svg>
-          <figcaption class="note">KEV listings by year added, CVEs published 2022 or later; calendar days from NVD publication to KEV <code>dateAdded</code>. 2026 is through December 4. Computed by <code>scripts/kev_lag.py</code>. Barracuda's July 2026 analysis of the same population reports a steeper rise, 6 to 14 days (vendor analysis).</figcaption>
+          <figcaption class="note">KEV listings by year added, CVEs published in the listing year or the year before; calendar days from NVD publication to KEV <code>dateAdded</code>. 2026 is through December 7. Counting every CVE published since 2022, the rule this chart used until December 7, 2026, the medians are 4, 7, 10 and 8 days: that rule admits older CVEs each year, which lifts the median. Computed by <code>scripts/kev_lag.py</code>. Barracuda's July 2026 analysis of CVEs published since 2022 reports a steeper rise, 6 to 14 days (vendor analysis).</figcaption>
         </figure>
         <p><b>In this window:</b> 25 CVEs published November 7, 2026 to December 7, 2026 are in KEV; the median lag from NVD publication to listing was 2 days (n = 25). Short windows catch only the fastest listings, so this understates the lag.</p>
         <p><b>Did defenders have CPE when they needed it?</b> We define "when they needed it" as before CISA confirmed exploitation, and score two things separately. <b>Readiness:</b> of the 35 CVEs added to KEV in this window that were already public (and not enriched before the April 2026 triage), 9 had CPE before the listing. The other 26 got it only afterward, 12 of them within two hours of NVD logging the listing; one had been public for 374 days. Whether NIST starts work at the listing or releases work it had prepared, NVD users did not see CPE for these until CISA acted. <span class="note">Of the 45 additions, 7 were listed on or before the day NVD published them, and 3 had CPE from before the triage; both groups are left out of readiness.</span> <b>The goal:</b> once listed, 43 of 45 had CPE within one business day, every first CPE record from NIST. 2 took longer than one business day.</p>
         <p class="note">Method: the first event in the NVD CVE Change History API that adds a "CPE Configuration" (for CVEs that NIST analysed before the history recorded details, the "Initial Analysis" event). Readiness compares that event with the history event that records the KEV listing, by timestamp. The goal clock starts at the later of KEV <code>dateAdded</code> and NVD publication. Weekdays only, no holiday calendar. A listed CVE with no CPE counts as a miss once more than one business day has passed. Data: <a href="data/kev_enrichment.json">kev_enrichment.json</a>.</p>
         <p>KEV is also narrow: VulnCheck counted 884 CVEs exploited in the wild in 2025, while CISA added 245 to KEV (vendor figure).</p>
-        <p><b>Old flaws are still being exploited.</b> Of the 330 CVEs CISA added to KEV in 2026 through December 4, 2026, 30 (9.1%) had been published four or more years before the listing (2023: 9.6%; 2024: 11.3%; 2025: 14.3%). <span class="note">CVE age, not code age: see Definitions. Data: <a href="data/kev_lag.json">kev_lag.json</a>.</span></p>
+        <p><b>Old flaws are still being exploited.</b> Of the 331 CVEs CISA added to KEV in 2026 through December 7, 2026, 30 (9.1%) had been published four or more years before the listing (2023: 9.6%; 2024: 11.3%; 2025: 14.3%). <span class="note">CVE age, not code age: see Definitions. Data: <a href="data/kev_lag.json">kev_lag.json</a>.</span></p>
       </div>
       <div>
         <h3 style="margin-top:0">Where EPSS fits</h3>
@@ -262,7 +262,7 @@
   <div class="wrap">
     <h2 id="h-defs">Definitions</h2>
     <p>Frozen on December 7, 2026. Changes are recorded here, never made silently.</p>
-    <p class="note"><b>Changes.</b> December 7, 2026: the five metrics became three (time to enrichment is no longer a recommended metric, KEV goal compliance is reported with metric 1, and re-queues became metric 3); the recommendations name two stakeholders, NIST and Congress; the re-check rule triggers on EPSS 5% only. November 9, 2026: a CVE in KEV that still has no CPE counts as a miss of NIST's goal once more than one business day has passed; before, it stayed pending. From the next pull, "no score yet" in section 2 counts only non-rejected CVEs without CPE and outside KEV; before, it counted every record. November 8, 2026: the five metrics were revised (pre-KEV readiness became metric 1, coverage is reported by publication month, and metric 5 gained a hit rate); the re-check threshold moved from EPSS 10% to 5%; the first-CPE rule began to read "Initial Analysis" events that carry no details.</p>
+    <p class="note"><b>Changes.</b> December 7, 2026: the section 2 chart counts CVEs published in the listing year or the year before; before, it counted every CVE published since 2022, which admitted older CVEs each year and lifted the median. Also December 7, 2026: the five metrics became three (time to enrichment is no longer a recommended metric, KEV goal compliance is reported with metric 1, and re-queues became metric 3); the recommendations name two stakeholders, NIST and Congress; the re-check rule triggers on EPSS 5% only. November 9, 2026: a CVE in KEV that still has no CPE counts as a miss of NIST's goal once more than one business day has passed; before, it stayed pending. From the next pull, "no score yet" in section 2 counts only non-rejected CVEs without CPE and outside KEV; before, it counted every record. November 8, 2026: the five metrics were revised (pre-KEV readiness became metric 1, coverage is reported by publication month, and metric 5 gained a hit rate); the re-check threshold moved from EPSS 10% to 5%; the first-CPE rule began to read "Initial Analysis" events that carry no details.</p>
     <dl>
       <dt>CVE</dt><dd>A published vulnerability record in the CVE List, run by the CVE Program and sponsored by CISA. Records are written by CVE Numbering Authorities (CNAs).</dd>
       <dt>CPE</dt><dd>Common Platform Enumeration, NIST's standardized product identifier. On the page, "with CPE" means the NVD record carries a <code>configurations</code> block. Scanners match on it.</dd>

@@ -125,7 +125,14 @@ def kev_lag_figure(lag):
     listed = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + ", and " + parts[-1]
     sentence = f"By our count, the median lag from CVE publication to a KEV listing was {listed}."
     note = f"{years[-1]} is through {through_md}." if partial else ""
-    return svg, sentence, note
+    old = lag.get("by_year_published_2022_plus")
+    if not old:
+        sys.exit("kev_lag.json has no by_year_published_2022_plus; re-run scripts/kev_lag.py")
+    olds = [f"{old[y]['median_days']:g}" for y in sorted(old)]
+    note += (f" Counting every CVE published since 2022, the rule this chart used until December 7, 2026, "
+             f"the medians are {', '.join(olds[:-1])} and {olds[-1]} days: that rule admits older CVEs each year, "
+             f"which lifts the median.")
+    return svg, sentence, note.strip()
 
 
 def kev_lag_in_window(k):

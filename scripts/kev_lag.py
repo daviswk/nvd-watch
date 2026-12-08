@@ -1,8 +1,10 @@
 """Median CVE-to-KEV lag by year, for the chart in section 2 ("The gate").
 
 Lag = KEV dateAdded minus NVD published date, in calendar days, for KEV listings of CVEs
-published 2022 or later (Barracuda's population, so the two can be compared).
-Grouped by the year CISA added the CVE to KEV. Also writes the "legacy share": of each year's
+published in the listing year or the year before (a fixed age limit, since Dec 7, 2026).
+Grouped by the year CISA added the CVE to KEV. The earlier rule, CVEs published 2022 or later
+(Barracuda's population), is kept as `by_year_published_2022_plus` for comparison: it admits
+older CVEs each year, which lifts the median (scripts/research/brief_checks.py, check 3). Also writes the "legacy share": of each year's
 KEV additions (any publication year), the share NVD published four or more years earlier.
 
     python scripts/kev_lag.py        # writes data/processed/kev_lag.json
@@ -48,11 +50,14 @@ def main():
         if start >= page["totalResults"]:
             break
 
-    lags = {}
+    lags, lags_2022 = {}, {}
     for cve, d_added in added.items():
         d_pub = published.get(cve)
-        if d_pub and d_pub.year >= 2022 and d_added.year >= 2023:
-            lags.setdefault(d_added.year, []).append((d_added - d_pub).days)
+        if d_pub and d_added.year >= 2023:
+            if d_pub.year >= d_added.year - 1:
+                lags.setdefault(d_added.year, []).append((d_added - d_pub).days)
+            if d_pub.year >= 2022:
+                lags_2022.setdefault(d_added.year, []).append((d_added - d_pub).days)
 
     # Legacy share: of the CVEs CISA added in each year, how many NVD had published four or more
     # years (4 x 365.25 days) before the listing. CVE age, not code age: a CVE published in 2026 can
@@ -71,9 +76,12 @@ def main():
         "kev_catalog_version": kev.get("catalogVersion"),
         "kev_total": len(added),
         "missing_from_nvd": len(set(added) - set(published)),
-        "rule": "KEV dateAdded minus NVD published (calendar days); CVEs published 2022+; by year added",
+        "rule": "KEV dateAdded minus NVD published (calendar days); CVEs published in the listing year or the year before; by year added",
         "through": max(added.values()).isoformat(),
         "by_year": {str(y): {"median_days": statistics.median(v), "n": len(v)} for y, v in sorted(lags.items())},
+        "rule_published_2022_plus": "the rule until Dec 7, 2026: CVEs published 2022+ (Barracuda's population)",
+        "by_year_published_2022_plus": {str(y): {"median_days": statistics.median(v), "n": len(v)}
+                                        for y, v in sorted(lags_2022.items())},
         "legacy_rule": "KEV additions per year (any publication year) whose NVD publication came 4+ years (1,461 days) before dateAdded",
         "legacy_by_year": {str(y): legacy[y] for y in sorted(legacy)},
     }

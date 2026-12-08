@@ -1,10 +1,29 @@
 {
-  "kev_catalog_version": "2026.12.04",
-  "kev_total": 1814,
+  "kev_catalog_version": "2026.12.07",
+  "kev_total": 1815,
   "missing_from_nvd": 0,
-  "rule": "KEV dateAdded minus NVD published (calendar days); CVEs published 2022+; by year added",
-  "through": "2026-12-04",
+  "rule": "KEV dateAdded minus NVD published (calendar days); CVEs published in the listing year or the year before; by year added",
+  "through": "2026-12-07",
   "by_year": {
+    "2023": {
+      "median_days": 4.0,
+      "n": 146
+    },
+    "2024": {
+      "median_days": 6.0,
+      "n": 144
+    },
+    "2025": {
+      "median_days": 7.0,
+      "n": 192
+    },
+    "2026": {
+      "median_days": 6,
+      "n": 283
+    }
+  },
+  "rule_published_2022_plus": "the rule until Dec 7, 2026: CVEs published 2022+ (Barracuda's population)",
+  "by_year_published_2022_plus": {
     "2023": {
       "median_days": 4.0,
       "n": 146
@@ -18,8 +37,8 @@
       "n": 207
     },
     "2026": {
-      "median_days": 8.0,
-      "n": 302
+      "median_days": 8,
+      "n": 303
     }
   },
   "legacy_rule": "KEV additions per year (any publication year) whose NVD publication came 4+ years (1,461 days) before dateAdded",
@@ -40,7 +59,7 @@
       "pct": 14.3
     },
     "2026": {
-      "n": 330,
+      "n": 331,
       "published_4y_before": 30,
       "pct": 9.1
     }

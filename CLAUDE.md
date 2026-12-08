@@ -47,6 +47,7 @@ Branch `trim-recommendations`; the brief draft is `brief/brief.md`.
 - **The rule triggers on EPSS only.** LEV, SSVC and third-party triggers are gone from the page, with their definitions and the CSWP 41 and FedRAMP sources.
 - **PHP2Shell is off the page and out of the brief.**
 - **Brief data:** the Nov 7 pull (`data/history/2026-11-07/`), with ranges across the seven pulls to Dec 7 where a figure swings (readiness 21–43%, 19 of 58 in the union; KEV goal 90–97%; coverage 22.6% → 11.6%). No `brief-v1` tag exists.
+- **KEV lag uses a fixed age limit:** CVEs published in the listing year or the year before (`kev_lag.json` `by_year`): 4 → 6 → 7 → 6 days, 2026 to Dec 7 (7 to Nov 6, the brief's figure). The published-2022+ rule (4 → 7 → 10 → 8) admits older CVEs each year, so about half its rise is construction; it is kept as `by_year_published_2022_plus` and shown in the chart caption. Check 3 in `scripts/research/brief_checks.py`.
 - **The page's "Changes" paragraph is append-only:** add an entry, never remove one.
 - **`site/brief.pdf` is rendered from `brief/brief.md`** (styled by `brief/brief.css`; three pages, about 1,380 words). Re-render it whenever the brief changes; the page's "Policy brief" button links to it.
 - Build with `SITE_URL` set (it is in `.env`), or the static citation loses its URL.
