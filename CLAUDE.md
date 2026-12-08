@@ -60,6 +60,8 @@ Full record: `docs/red-team-dec7-response.md`; numbers: `scripts/research/redtea
 - **"About half before and after the triage" is retired.** Say "the gap predates the triage; the triage made waiting the stated policy".
 - **Order of the NIST ask (second review, Dec 7):** automated CPE first, the three metrics second, the EPSS re-check last, as a backstop. The brief's title is "Pass Through, Measure, Then Re-check". One denominator for the re-check's share: NIST's peak of about 5,000 a month (OIG; our count 5,047 in September 2026). Dollars are illustrative and never lead.
 - **Metric 2 is CPE coverage at 30 and 60 days from publication** (definitions v4).
+- **Definitions stay at version 4 through the presentation** (Will, Dec 7): change no definition before then.
+- **The brief's Figure 1 is `data/processed/cpe_by_age.svg`** (fixed-age line chart; `scripts/research/cpe_by_age_chart.py` draws it from `redteam_dec7.json`). `coverage_by_month.svg` is now only the front page's no-WebGL fallback and the share image. Do not call the GAO review "pending": no public record that GAO accepted it.
 - **The 1-in-50 drop rule** is about eight times the stock's base rate (15 of 76,217 reached KEV in a month, roughly 1 in 420 a year).
 - **Commits that change `brief/brief.md` carry Will as the only author:** no Co-Authored-By line. Commit the brief apart from other files.
 - **Definitions are versioned** (v4 since Dec 7, frozen for the brief; `DEFINITIONS_VERSION` in `build_site.py`). Never "cannot drift".
