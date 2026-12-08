@@ -48,7 +48,7 @@ One scorecard page with four sections, in this order:
 1. **The gap.** CPE coverage by priority tier and status, computed from the NVD API, with definitions shown.
 2. **The gate.** CVE-to-KEV lag trend, with PHP2Shell as the worked example (honeypot attempt Oct 17; patch, NVD publication and NIST CPE Oct 21; exploitation reported Oct 24–25; KEV Oct 26). It shows KEV listing lag; PHP got CPE without waiting for KEV.
 3. **The fix and its cost.** An interactive re-check rule simulator: CVEs per month, percent of NIST capacity, cost range against the OIG offset. Minutes-per-CVE is a 20/45/60 range labeled as an assumption.
-4. **Who should act.** Recommendations for NIST, CISA, and Congress, plus five quarterly metrics with frozen definitions.
+4. **Who should act.** Recommendations for NIST and Congress, plus three quarterly metrics with frozen definitions.
 
 Settled positions future work must preserve:
 - The gap is product data (CPE), not severity scores. Do not attack the "stop re-scoring" half of NIST's policy.
@@ -91,7 +91,7 @@ Absences future work must not fabricate: no figure that is not in `data/processe
 1. **Every number is traceable.** A figure appears only with its query or citation within reach; illustrative content is labeled as such.
 2. **The gap is product data, not scores.** Keep the argument on CPE coverage and the KEV gate; do not relitigate re-scoring.
 3. **Price the fix against what exists.** The recommendation is a rule change inside current capacity, measured against the OIG offset, never a funding ask.
-4. **Measure, then publish.** The five frozen quarterly metrics are the product's lasting contribution; definitions do not drift.
+4. **Measure, then publish.** The three frozen quarterly metrics are the product's lasting contribution; definitions do not drift.
 5. **Simple and explained.** Prefer the simplest structure that a staffer can retell in two minutes, with the reasoning visible.
 
 ## Accessibility & Inclusion

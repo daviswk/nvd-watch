@@ -2,6 +2,8 @@
 
 **Title (working):** Re-check, Then Measure: Closing the Product-Data Gap in the National Vulnerability Database
 
+**Dec 7 trim:** the draft is `brief/brief.md`. It keeps 1A and 1B, cuts the CISA ask and the 0.10 column, uses three metrics (readiness with KEV goal; coverage by month; re-queues and hit rate), and cites the Nov 7 pull with ranges across seven pulls instead of a `brief-v1` tag. Where this outline differs, the draft and `CLAUDE.md` ("Decided Dec 7") win.
+
 **Spine (revised Nov 8 after red-team round 6):** NIST's triage has a front door (KEV) but no side door. Fill what can be filled automatically (CNA-supplied CPE and exact dictionary matches), add a cheap side door for the rest (EPSS re-check), then measure whether both doors work (five metrics). *Test every section against this sentence; cut what doesn't serve it.*
 
 **Framing line for the gap (Will, Nov 8):** "The backlog began Feb 2024. Readiness was about half before the April triage and about half after; the triage turned a backlog into standing policy." Never say the April triage *caused* the readiness gap (`kev_trigger_recall.json` → `m1_readiness_by_period`: 9 of 18 Oct–Nov 2025, 8 of 16 Jan–Feb 2026, 16 of 29 now).

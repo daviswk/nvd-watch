@@ -86,7 +86,7 @@
       </ul>
       <h2 id="h-rec" style="margin-top:30px">What we recommend</h2>
       <table class="recs">
-        <tr><th scope="row">NIST</th><td>Adopt a daily EPSS 5% re-check rule that moves CVEs without CPE into the KEV queue under the existing one-business-day goal, log every re-queue, and publish three quarterly metrics with frozen definitions.</td></tr>
+        <tr><th scope="row">NIST</th><td>Adopt a daily EPSS 5% re-check rule that moves CVEs without CPE into the KEV queue under the existing one-business-day goal, and log every re-queue. Fill what needs no analyst: pass through CPE that CNAs already supply and assign provisional CPE on exact dictionary matches. Publish three quarterly metrics with frozen definitions.</td></tr>
         <tr><th scope="row">Congress</th><td>Add Commerce-Justice-Science appropriations report language directing NIST to publish the three quarterly metrics, and make them the yardstick for the GAO review House members requested in June 2025. No new money.</td></tr>
       </table>
     </div>
@@ -178,8 +178,8 @@
         <h3>The rule</h3>
         <p>Move any CVE without CPE (Not Scheduled, Awaiting Enrichment, or still Received) into the KEV queue, under NIST's existing one-business-day goal, once its EPSS score reaches 5%. Publish the threshold, log every re-queue, and track its outcome. Moving a CVE from Not Scheduled to the back of the Awaiting queue would not be enough: 23.6% of new CVEs already wait there with no CPE.</p>
         <h3>What it would cost</h3>
-        <p>No per-CVE enrichment cost has been published, so the estimate below is arithmetic on stated inputs. The volume input is measured, not assumed: we counted it from the whole NVD stock on November 7, 2026. Of the 76,217 CVEs without CPE in Not Scheduled, Awaiting Enrichment or Received, none in KEV, 443 already score EPSS 5% or higher: a one-time load. After that, 11 to 36 a month crossed 5% before they had CPE, in four 30-day windows from July 10, 2026 to November 6, 2026 (NVD change history included). 28 of the 86 that were still without CPE had been published more than 90 days before crossing. The default below is the highest month. The count leaves out the LEV, SSVC and third-party triggers, which would add to it, and covers five months under one EPSS model (v5, from June 15, 2026).</p>
-        <p>The one-time load of 443 CVEs is about 9% of one peak month and costs $18K to $53K once, on the same minutes and rate. At an EPSS 5% threshold the rule fires rarely after that. Its main job is the set-aside stock outside KEV, not beating CISA to a listing (of 172 KEV additions in 2025–26 that were public without CPE before listing, EPSS was at 5% or more the day before listing for 22; <a href="https://github.com/daviswk/nvd-watch/blob/main/data/processed/kev_trigger_recall.json">kev_trigger_recall.json</a>). Publishing each re-queue's outcome (metric 3) lets NIST tune or retire the threshold on evidence. Enter any volume in the estimate; the result updates and prints as shown.</p>
+        <p>No per-CVE enrichment cost has been published, so the estimate below is arithmetic on stated inputs. The volume input is measured, not assumed: we counted it from the whole NVD stock on November 7, 2026. Of the 76,217 CVEs without CPE in Not Scheduled, Awaiting Enrichment or Received, none in KEV, 443 already score EPSS 5% or higher: a one-time load. After that, 11 to 36 a month crossed 5% before they had CPE, in four 30-day windows from July 10, 2026 to November 6, 2026 (NVD change history included). 28 of the 86 that were still without CPE had been published more than 90 days before crossing. The default below is the highest month. The count covers five months under one EPSS model (v5, from June 15, 2026).</p>
+        <p>The one-time load of 443 CVEs is about 9% of one peak month and costs $18K to $53K once, on the same minutes and rate. At an EPSS 5% threshold the rule fires rarely after that. Its main job is the set-aside stock outside KEV, not beating CISA to a listing (of 172 KEV additions in 2025–26 that were public without CPE before listing, EPSS was at 5% or more the day before listing for 22, and for 4 of the 51 under the current EPSS model; <a href="https://github.com/daviswk/nvd-watch/blob/main/data/processed/kev_trigger_recall.json">kev_trigger_recall.json</a>). Publishing each re-queue's outcome (metric 3) lets NIST tune or retire the threshold on evidence. Enter any volume in the estimate; the result updates and prints as shown.</p>
         <table class="data stack" id="t-requeues">
           <caption>Re-queues at EPSS 5%, by 30-day window (measured November 7, 2026)</caption>
           <thead><tr><th scope="col">Window</th><th scope="col" class="num">Still no CPE</th><th scope="col" class="num">Got CPE later</th><th scope="col" class="num">Re-queues</th></tr></thead>
@@ -240,11 +240,11 @@
       <div>
         <h3>Recommendations</h3>
         <table class="recs">
-          <tr><th scope="row">NIST</th><td>Adopt and publish a daily EPSS 5% re-check rule that moves any CVE without CPE into the KEV queue under the existing one-business-day goal, and log every re-queue. Publish the three metrics below quarterly with frozen definitions, along with a change log whenever status categories change.</td></tr>
+          <tr><th scope="row">NIST</th><td>Adopt and publish a daily EPSS 5% re-check rule that moves any CVE without CPE into the KEV queue under the existing one-business-day goal, and log every re-queue. Pass through CPE that CNAs already supply, and assign provisional, product-level CPE where a CNA's vendor and product exactly match the CPE dictionary, with a quality-check sample. Publish the three metrics below quarterly with frozen definitions, along with a change log whenever status categories change.</td></tr>
           <tr><th scope="row">Congress</th><td>Add Commerce-Justice-Science appropriations report language directing NIST to publish the three quarterly metrics, and make them the yardstick for the GAO review that House Homeland Security and Science ranking members requested in June 2025. No new money: the re-check uses under 1% of NIST's peak monthly output.</td></tr>
         </table>
         <h3>One limit, stated plainly</h3>
-        <p>Some threats never reach a CVE record defenders can match. The August 2026 joint advisory on attacks against Siemens S7 PLCs listed no CVE IDs at all, pointing defenders to the vendor's own advisories. Long-term upstream fixes—such as CISA phasing in structured product identifiers for CNAs—help future records, but move slowly and do not touch the existing backlog. This page measures the system that exists.</p>
+        <p>Some threats never reach a CVE record defenders can match. The August 2026 joint advisory on attacks against Siemens S7 PLCs listed no CVE IDs at all, pointing defenders to the vendor's own advisories. No enrichment rule helps there. This page measures the system that exists.</p>
       </div>
       <div>
         <h3>Three quarterly metrics</h3>
@@ -262,7 +262,7 @@
   <div class="wrap">
     <h2 id="h-defs">Definitions</h2>
     <p>Frozen on December 7, 2026. Changes are recorded here, never made silently.</p>
-    <p class="note"><b>Changes.</b> December 7, 2026: simplified recommendations to two stakeholders (NIST and Congress), narrowed the re-check trigger strictly to EPSS 5% (matching the cost model), and consolidated the quarterly scorecard to three core metrics. November 9, 2026: a CVE in KEV that still has no CPE counts as a miss of NIST's goal once more than one business day has passed; before, it stayed pending. November 8, 2026: the re-check threshold moved from EPSS 10% to 5%; the first-CPE rule began to read "Initial Analysis" events that carry no details.</p>
+    <p class="note"><b>Changes.</b> December 7, 2026: the five metrics became three (time to enrichment is no longer a recommended metric, KEV goal compliance is reported with metric 1, and re-queues became metric 3); the recommendations name two stakeholders, NIST and Congress; the re-check rule triggers on EPSS 5% only. November 9, 2026: a CVE in KEV that still has no CPE counts as a miss of NIST's goal once more than one business day has passed; before, it stayed pending. From the next pull, "no score yet" in section 2 counts only non-rejected CVEs without CPE and outside KEV; before, it counted every record. November 8, 2026: the five metrics were revised (pre-KEV readiness became metric 1, coverage is reported by publication month, and metric 5 gained a hit rate); the re-check threshold moved from EPSS 10% to 5%; the first-CPE rule began to read "Initial Analysis" events that carry no details.</p>
     <dl>
       <dt>CVE</dt><dd>A published vulnerability record in the CVE List, run by the CVE Program and sponsored by CISA. Records are written by CVE Numbering Authorities (CNAs).</dd>
       <dt>CPE</dt><dd>Common Platform Enumeration, NIST's standardized product identifier. On the page, "with CPE" means the NVD record carries a <code>configurations</code> block. Scanners match on it.</dd>
@@ -286,7 +286,6 @@
       <li>NIST, <a href="https://nvd.nist.gov/vuln/vulnerability-status">Vulnerability status definitions</a>, updated April 14, 2026.</li>
       <li>NIST, <a href="https://www.federalregister.gov/documents/2026/08/12/2026-16371/request-for-information-rfi-on-modernizing-the-national-vulnerability-database-in-the-age-of">RFI on modernizing the NVD</a>, 91 FR 52042, August 12, 2026.</li>
       <li>Commerce Office of Inspector General, <a href="https://www.oig.doc.gov/wp-content/OIGPublications/OIG-26-020-I-SECURED.pdf">OIG-26-020-I</a>, May 26, 2026 (full report; NIST's response in Appendix 4 disputes the re-scoring savings).</li>
-      <li>Mell and Spring, <a href="https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.41.pdf">Likely Exploited Vulnerabilities</a>, NIST CSWP 41, May 2025.</li>
       <li>CISA, <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">Known Exploited Vulnerabilities catalog</a> and JSON feed.</li>
       <li>FIRST, <a href="https://www.first.org/epss/faq">EPSS</a> API and FAQ.</li>
       <li>Barracuda, <a href="https://blog.barracuda.com/2026/07/24/KEV-gap-how-fast-do-exploited-bugs-get-flagged">The KEV gap</a>, July 24, 2026.<span class="v">Vendor</span></li>
@@ -300,7 +299,7 @@
     </ol>
     <div class="cite" id="cite">
       <h3>How to cite this page</h3>
-      <p id="citation-text">Davis, William K. "NVD Watch: weekly scorecard of the U.S. vulnerability warning system," week ending December 7, 2026. Share of new CVEs with CPE: 11.6% (18,798 CVEs published November 7, 2026 to December 7, 2026, Rejected excluded). Computed from NVD API 2.0, CISA KEV, and FIRST EPSS; data pulled 2026-12-07 12:52 UTC.</p>
+      <p id="citation-text">Davis, William K. "NVD Watch: weekly scorecard of the U.S. vulnerability warning system," week ending December 7, 2026. Share of new CVEs with CPE: 11.6% (18,798 CVEs published November 7, 2026 to December 7, 2026, Rejected excluded). Computed from NVD API 2.0, CISA KEV, and FIRST EPSS; data pulled 2026-12-07 12:52 UTC. Available at <a href="https://daviswk.github.io/nvd-watch/">https://daviswk.github.io/nvd-watch/</a>.</p>
     </div>
   </div>
 </section>

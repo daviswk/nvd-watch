@@ -271,8 +271,7 @@ def main():
         f"{rq_lo} to {rq_hi} a month crossed {t_pct} before they had CPE, in four 30-day windows from "
         f"{fmt_date(win[0]['from'])} to {fmt_date(win[-1]['to'])} (NVD change history included). {old_n} of the "
         f"{old_of} that were still without CPE had been published more than 90 days before crossing. "
-        f"The default below is the highest month. The count leaves out the LEV, SSVC and third-party triggers, "
-        f"which would add to it, and covers five months under one EPSS model (v5, from June 15, 2026)."
+        f"The default below is the highest month. The count covers five months under one EPSS model (v5, from June 15, 2026)."
     )
 
     # Orphaned CVEs (scripts/research/osv_orphans.py): no CPE and no open package advisory in OSV.
