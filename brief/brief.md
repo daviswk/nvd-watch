@@ -1,11 +1,11 @@
-# Re-check, Then Measure: Closing the Product-Data Gap in the National Vulnerability Database
+# Pass Through, Measure, Then Re-check: Closing the Product-Data Gap in the National Vulnerability Database
 
 *Policy brief · William Davis, Pardee RAND Graduate School · December 2026*  
-*Data: NVD Watch pull of November 7, 2026 ([permanent snapshot](https://daviswk.github.io/nvd-watch/snapshots/2026-11-07/)), definitions version 3, with ranges across seven pulls to December 7. The live site's figures will differ.*
+*Data: NVD Watch pull of November 7, 2026 ([permanent snapshot](https://daviswk.github.io/nvd-watch/snapshots/2026-11-07/)), definitions version 4, with ranges across seven pulls to December 7. The live site's figures will differ.*
 
 ## Bottom line
 
-Once CISA lists a vulnerability as exploited, NIST adds the product data scanners need within one business day. Before that, most new vulnerabilities lack it, and nothing re-checks them. **NIST** should add product data automatically where the record already allows it, re-queue any other vulnerability once its EPSS score reaches 0.05, and publish three quarterly metrics. **Congress** should direct that reporting through appropriations report language and the pending GAO review. The re-check takes under 1% of NIST's monthly enrichment output and needs no new appropriation.
+Once CISA lists a vulnerability as exploited, NIST adds the product data scanners need within one business day. Before that, most new vulnerabilities lack it, and nothing re-checks them. **NIST** should add product data automatically where the record already allows it, which reaches 29% of the gap with no analyst; publish three quarterly metrics; and, as a cheap backstop, re-queue any other vulnerability once its EPSS score reaches 0.05. **Congress** should direct that reporting through appropriations report language and the pending GAO review. None of this needs a new appropriation; the re-check takes under 1% of NIST's monthly output.
 
 ## Background
 
@@ -23,30 +23,30 @@ Once CISA lists a vulnerability as exploited, NIST adds the product data scanner
 
 **Finding 1: After KEV, NIST performs. Before it, product data mostly isn't there.** From October 8 to November 7, 34 of 35 KEV additions got CPE within one business day (95% interval 85–99%). Yet only 10 of the 23 public before listing had CPE beforehand (26–63%); across seven weekly pulls, 19 of 58 unique CVEs (22–46%).³ Counts this small make the quarter, not the week, the metric.
 
-**Finding 2: Before KEV, nothing re-checks.** Of CVEs published in October 2026, 29% had CPE within 30 days of publication, down from 64% for April.⁵ (The site's weekly share, 22.6% on November 7 and 11.6% on December 7, counts CVEs mostly days old, so it swings.) On November 7, 40.8% of new CVEs were Not Scheduled; of those published April 15 – June 15, 37.9% still were five months later. Example: CVE-2026-59774 (Gitea), Not Scheduled, no CPE, EPSS 0.28 (an estimated 28% chance of exploitation activity within 30 days). A public Metasploit module exists; CISA records no exploitation.
+**Finding 2: Before KEV, nothing re-checks.** Of CVEs published in October 2026, 29% had CPE within 30 days of publication, down from 64% for April.⁵ (The site's weekly share, 22.6% on November 7 and 11.6% on December 7, counts CVEs mostly days old, so it swings.) On November 7, 40.8% of new CVEs were Not Scheduled; of those published April 15 – June 15, 37.9% still were five months later. Example: CVE-2026-59774 (Gitea), Not Scheduled, no CPE, EPSS 0.28 (an estimated 28% chance of exploitation activity within 30 days). A public [Metasploit module](https://github.com/rapid7/metasploit-framework/pull/21778) exists; CISA records no exploitation.
 
 **Finding 3: KEV confirms exploitation late and is narrow by design.** CISA logs its "actively exploited" flag about an hour before the KEV listing. VulnCheck (vendor) logged 884 newly exploited CVEs in 2025 versus 245 in KEV.
 
 **Who bears the cost.** Tools that match on CPE: OWASP Dependency-Check wholly; Grype, Dependency-Track and Microsoft Defender in part. Package-based tools do not need CPE, but 72% of CVEs without CPE appear in no package advisory (Oracle, IBM, Juniper and HPE products lead). The gap falls on organizations that rely on free CPE matching; no published study counts what they missed.
 
-**Opportunities.** *Automated CPE is sized to the gap:* of 13,207 new CVEs without CPE, 3,849 (29.1%) already carry CPE in the CVE record (1,430), which NVD does not pass through, or name a vendor and product that exactly match NIST's dictionary (2,846). *EPSS is a cheap safety net, not an early warning:* it reached 0.05 before listing for 22 of 172 KEV CVEs without CPE. In a backtest, 6 of the 108 CVEs without CPE that crossed 0.05 from July 10 to November 6 were later KEV-listed, four within a week. But the rule would have caught none of the 15 waiting CVEs CISA listed in the month after November 7, and CISA marks no other candidate as exploited: the yield outside KEV is unproven. EPSS draws on NVD vendor data, with CNA data as backup; scores barely moved when CPE arrived (20 of 4,753 rose 0.01 or more in the next week).⁶
+**Opportunities.** *Automated CPE is sized to the gap:* of 13,207 new CVEs without CPE, 3,849 (29.1%) already carry CPE in the CVE record (1,430), which NVD does not pass through, or name a vendor and product that exactly match NIST's dictionary (2,846). *EPSS is a cheap backstop, not an early warning:* it reached 0.05 before listing for 22 of 172 KEV CVEs without CPE. In a backtest, 6 of the 108 CVEs without CPE that crossed 0.05 from July 10 to November 6 were later KEV-listed, four within a week. But the rule would have caught none of the 15 waiting CVEs CISA listed in the month after November 7, and CISA marks no other candidate as exploited: the yield outside KEV is unproven. EPSS draws on NVD vendor data, with CNA data as backup; scores barely moved when CPE arrived (20 of 4,753 rose 0.01 or more in the next week).⁶
 
 ## Recommendations
 
 **1. NIST**
 - **1a. Automated day-0 CPE, in two tiers.** (i) Pass through CPE already in the CVE record after schema and dictionary checks. (ii) On exact dictionary matches, assign provisional, product-level CPE. NVD has no provisional flag today; NIST would add a value to its `cveTags` field. A product-level match flags every version, so the tag lets tools opt in and a quarterly sample measures false matches.
-- **1b. Daily EPSS re-check, as a safety net.** Move any CVE still without CPE into the KEV queue, under the existing one-business-day goal, once its EPSS score reaches 0.05, and log every re-queue. Clear the one-time load of 443 separately, within 90 days. Cap re-queues at 100 a month, about three times the highest month measured (36). NIST owns the rule and may substitute another published score. After four quarters, retire or re-tune it if fewer than 1 in 50 re-queued CVEs is later KEV-listed or confirmed exploited (backtest: 1 in 18).
-- **1c. Three quarterly metrics.** Publish the metrics below with versioned definitions and a status-category change log.
+- **1b. Three quarterly metrics.** Publish the metrics below with versioned definitions and a status-category change log.
+- **1c. Daily EPSS re-check, as a backstop.** Move any CVE still without CPE into the KEV queue, under the existing one-business-day goal, once its EPSS score reaches 0.05, and log every re-queue. Clear the one-time load of 443 separately, within 90 days. Cap re-queues at 100 a month, about three times the highest month measured (36). NIST owns the rule and may substitute another published score. After four quarters, retire or re-tune it if fewer than 1 in 50 re-queued CVEs is later KEV-listed or confirmed exploited. That bar is about eight times the rate at which waiting CVEs reach KEV (15 of 76,217 in the month after November 7, roughly 1 in 420 a year); the backtest gave 1 in 18.
 
 **2. Congress**
 - Add Commerce-Justice-Science appropriations report language directing NIST to publish the three quarterly metrics, and make them the yardstick for the GAO review that House Homeland Security and Science ranking members requested in June 2025. No new appropriation.
 
-### Cost of the re-check (EPSS ≥ 0.05)⁴
+### Cost of the re-check (1c)⁴
 
 | Measure | Estimate |
 |---|---|
-| Ongoing monthly flow | 11–36 CVEs: 0.2–0.8% of NIST's monthly output (4,369–5,047, September–November 2026)⁵ |
-| One-time backlog load | 443 CVEs: about 9% of one month's output |
+| Ongoing monthly flow | 11–36 CVEs: 0.2–0.7% of NIST's peak monthly output, about 5,000 (OIG; our count: 5,047 in September 2026)⁵ |
+| One-time backlog load | 443 CVEs: about 9% of one peak month |
 | Illustrative dollars | ~$40K once; ~$12K–$39K a year (45 analyst-minutes at $120/hr; $5K–$52K across 20–60 min) |
 
 1a and the metrics need one-time engineering, not costed here: no new appropriation, not zero cost.
@@ -55,7 +55,7 @@ Once CISA lists a vulnerability as exploited, NIST adds the product data scanner
 
 1. **Pre-KEV readiness:** share of KEV additions public before listing that had CPE beforehand (at ≥ 1 and ≥ 7 days public), reported alongside NIST's one-business-day KEV compliance.
 2. **CPE coverage by publication month:** share of non-rejected CVEs with CPE at 30 and 60 days from publication.
-3. **Re-queues and hit rate:** monthly re-queues, time to enrichment after re-queue, and how many later reach KEV or show exploitation.
+3. **Re-queues and hit rate (if 1c is adopted):** monthly re-queues, time to enrichment after re-queue, and how many later reach KEV or show exploitation.
 
 NVD Watch already computes these from public APIs, and they answer NIST's 2026 request for success metrics.
 
@@ -75,4 +75,4 @@ NVD Watch already computes these from public APIs, and they answer NIST's 2026 r
 3. 35 additions minus 6 listed on/before NVD publication day minus 6 enriched pre-triage = 23 (Nov 7). Intervals are 95% Wilson intervals.
 4. NVD stock on Nov 7, 2026 (76,217 CVEs without CPE, not in KEV); flow from four 30-day windows (Jul 10 – Nov 6). For scale only, OIG valued the routine re-scoring NIST stopped at ~$400K/year (disputed by NIST).
 5. First CPE per CVE from NVD change history ("Initial Analysis" events, January 1 – December 6, 2026).
-6. Jacobs et al., EPSS version 3 paper (vendor labels from NVD CPE); Empirical Security, version 4 note (model maintainer). Version 5 inputs are not documented. Backtest and tool documentation: [red-team response](https://github.com/daviswk/nvd-watch/blob/main/docs/red-team-dec7-response.md).
+6. Jacobs et al., EPSS version 3 paper (vendor labels from NVD CPE); Empirical Security, version 4 note (model maintainer). Version 5 inputs are not documented. Backtest, base rate and tool documentation: [red-team response](https://github.com/daviswk/nvd-watch/blob/main/docs/red-team-dec7-response.md).

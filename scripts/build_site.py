@@ -37,7 +37,7 @@ STALE_AFTER_DAYS = 10
 # to the "Changes" paragraph under Definitions in site/template.html.
 DEFINITIONS_FROZEN = "2026-12-07"
 BRIEF_PULL = "2026-11-07"     # the pull the policy brief cites; kept as site/snapshots/<pull>/
-DEFINITIONS_VERSION = 3   # v1 Nov 7, v2 Nov 8-9, v3 Dec 7, 2026; a change to any definition takes a new number
+DEFINITIONS_VERSION = 4   # v1 Nov 7, v2 Nov 8-9, v3 and v4 Dec 7, 2026; a change to any definition takes a new number
 
 
 def fmt_int(n):
@@ -275,8 +275,8 @@ def fill_front_page(summary, lag, rm, ke):
         "kev": f"{summary['in_kev_with_cpe']} of {summary['in_kev']}",
         "ready": fmt_int(kl["triage_cpe_before_kev"]), "ready_of": fmt_int(kl["triage_public_before_kev"]),
         "goal": f"{kl['within_one_business_day']} of {kl['kev_cves']}",
-        "lag_first": f"{lag['by_year'][years[0]]['median_days']:g} days ({years[0]})",
-        "lag_last": f"{lag['by_year'][years[-1]]['median_days']:g} days ({years[-1]} to date)",
+        "lag_all": (", ".join(f"{lag['by_year'][y]['median_days']:g}" for y in years)
+                    + f" days ({', '.join(years)} to date)"),
         "requeue": fmt_int(max(monthly)), "share_peak": est["capacity"], "cost": est["cost"],
         "one_time": fmt_int(rm["one_time_load"][rm["threshold_key"]]),
         "t_pct": f"{round(rm['threshold'] * 100)}%", "requeue_range": f"{min(monthly)} to {max(monthly)}",

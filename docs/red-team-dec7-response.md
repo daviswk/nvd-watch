@@ -64,7 +64,7 @@ snapshot of Nov 8), or from a source named in the item. Outside sources were rea
 - **11.** The 443 are a separate batch with a 90-day deadline; the one-business-day goal applies to new crossings. Cap 100 = about 3 × 36.
 - **12.** NVD API 2.0 has no field that marks a configuration provisional. The nearest existing field is the record-level `cveTags` list; a new tag value is our proposal, not an NVD feature. False positives fall on scanner users as extra alerts.
 - **13.** 1,432 of 13,240 window CVEs without NVD CPE (10.8%) carry CNA CPE in the CVE record; none carry CISA-ADP CPE. In the stock: 9,566 of 76,217 (12.6%; CNA 6,165, CISA-ADP 3,403).
-- **14.** Cost table: share of output first (0.2–0.8% of 4,369–5,047 a month), dollars labelled illustrative.
+- **14.** Cost table: share of output first (0.2–0.7% of the peak of about 5,000 a month), dollars labelled illustrative.
 - **18.** Restore full enrichment; use CPE already in the CVE record; commercial data; CNA mandates alone.
 
 ### 10, 15
@@ -88,6 +88,13 @@ snapshot of Nov 8), or from a source named in the item. Outside sources were rea
 6. **Is the June 2025 GAO request underway?** No public record of acceptance or an engagement was found (gao.gov search was blocked; press search only). The letter itself is confirmed.
 7. **Why rely on FIRST's EPSS, and who decides a substitute?** It is free, daily and published. NIST owns the rule and the threshold and may substitute another published score.
 8. **How do our figures relate to the published 8.4% to about 50%?** Those are shares at different ages and dates. Ours: 11.6–22.6% in a 30-day window, about 30% at 30 days for recent months, 55–68% for April–July cohorts by November.
+
+## Second review, December 7 (later)
+- **Order:** the brief is retitled "Pass Through, Measure, Then Re-check"; recommendations run 1a automated CPE, 1b metrics, 1c re-check. The scorecard and front page follow the same order.
+- **Metric 2** is now coverage at 30 and 60 days from publication on the scorecard as in the brief; definitions version 4, with a change-log entry that corrects "no definition changed".
+- **The 1-in-50 drop rule** is set against a base rate from our own data: 15 of 76,217 waiting CVEs reached KEV in the month after Nov 7, roughly 1 in 420 a year (one month multiplied by twelve, so rough). 1 in 50 is about eight times that.
+- **Sources added:** Trivy and Microsoft Defender documentation (both read Dec 7: Trivy uses NVD only as a severity fallback; Defender does not support software without a CPE); the Metasploit module for CVE-2026-59774.
+- **One volume series:** non-rejected CVEs, 4,302 to 17,052. **One denominator:** NIST's peak of about 5,000 a month. **Dollars** no longer lead the front page. The front page labels its two KEV groups and shows the lag for all four years.
 
 ## Not done
 - The fixed-age measure is measured once, not rebuilt weekly.

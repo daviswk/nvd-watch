@@ -124,7 +124,7 @@
     <p class="kicker">Week ending <span data-fill="week">Dec 7, 2026</span> · CVEs published <span data-fill="window">Nov 7, 2026 to Dec 7, 2026</span></p>
     <h1><span class="fig" data-count="pct_cpe">11.6%</span>of <span data-fill="live">18,798</span> new CVEs can be matched by a scanner.</h1>
     <p>The rest reach defenders without CPE, the product identifier vulnerability scanners match on. NIST prioritizes by who uses the software, or confirmed attacks.</p>
-    <p class="fix">We propose one rule: <b>re-check the rest when attack signals rise.</b> Up to <span data-fill="requeue">36</span> CVEs a month, <span data-fill="share_peak">0.7%</span> of NIST's peak output, roughly <span data-fill="cost">$39K</span> a year.</p>
+    <p class="fix">We propose three steps: <b>pass through the product data that already exists, publish three metrics, and re-check the rest when attack signals rise.</b> The re-check is up to <span data-fill="requeue">36</span> CVEs a month, <span data-fill="share_peak">0.7%</span> of NIST's peak monthly output.</p>
     <div class="actions"><a class="btn primary" href="scorecard.html">Read the scorecard</a><a class="btn" href="brief.pdf">Policy brief (PDF)</a></div>
   </div></section>
 
@@ -138,29 +138,29 @@
   <section class="step" id="gate" data-ch="2"><div class="copy">
     <p class="kicker">2 · The gate</p>
     <h2>Exploited ones get through: <em data-fill="kev">25 of 25</em>.</h2>
-    <p>These are the window's CVEs that CISA lists as exploited. For software outside NIST's federal and critical-software priorities, a KEV listing is what unlocks CPE.</p>
-    <p>Defenders need CPE before the listing, not after. Of the <span data-fill="ready_of">35</span> CVEs CISA listed in this window that were already public, <b data-fill="ready">9</b> had CPE before the listing. Median publication-to-listing lag: <span data-fill="lag_first">4 days (2023)</span>, <span data-fill="lag_last">6 days (2026 to date)</span>.</p>
-    <p class="src">Readiness counts listings in the window of any publication year, a different group from the dots. NVD CVE Change History; CISA KEV.</p>
+    <p>These are the CVEs published in this window that CISA has listed as exploited, and how many of them have CPE now. For software outside NIST's federal and critical-software priorities, a KEV listing is what unlocks CPE.</p>
+    <p>Defenders need CPE before the listing, not after. A different group, every CVE CISA listed in this window whatever its publication year, gives the test: of the <span data-fill="ready_of">35</span> that were already public, <b data-fill="ready">9</b> had CPE before the listing. Median publication-to-listing lag: <span data-fill="lag_all">4, 6, 7, 6 days (2023, 2024, 2025, 2026 to date)</span>.</p>
+    <p class="src">NVD CVE Change History; CISA KEV.</p>
   </div></section>
 
   <section class="step right" id="fix" data-ch="3"><div class="copy">
     <p class="kicker">3 · The fix</p>
-    <h2>Re-check <em data-fill="requeue">36</em> a month.</h2>
-    <p>Re-queue a set-aside CVE when its EPSS score crosses <span data-fill="t_pct">5%</span>: <span data-fill="one_time">443</span> CVEs once, then at most <span data-fill="requeue">36</span> a month. That is <span data-fill="share_peak">0.7%</span> of NIST's peak monthly output, roughly <span data-fill="cost">$39K</span> a year.</p>
-    <p class="src">Volume: our count of CVEs without CPE that crossed EPSS <span data-fill="t_pct">5%</span>, the highest of four months (<span data-fill="requeue_range">11 to 36</span>), measured <span data-fill="rq_measured">Nov 7, 2026</span>. Peak output: Commerce OIG. Cost: 45 analyst-minutes at $120 an hour, an assumption.</p>
+    <h2>A backstop: re-check <em data-fill="requeue">36</em> a month.</h2>
+    <p>Re-queue a set-aside CVE when its EPSS score crosses <span data-fill="t_pct">5%</span>: <span data-fill="one_time">443</span> CVEs once, then at most <span data-fill="requeue">36</span> a month. That is <span data-fill="share_peak">0.7%</span> of NIST's peak monthly output. In a backtest it caught one or two exploited CVEs a month, so it is the smallest of the three steps. For illustration only, the analyst time is roughly <span data-fill="cost">$39K</span> a year.</p>
+    <p class="src">Volume: our count of CVEs without CPE that crossed EPSS <span data-fill="t_pct">5%</span>, the highest of four months (<span data-fill="requeue_range">11 to 36</span>), measured <span data-fill="rq_measured">Nov 7, 2026</span>. Peak output: about 5,000 a month (Commerce OIG; our count of first CPE records peaked at 5,047 in September 2026). Cost: 45 analyst-minutes at $120 an hour, an assumption.</p>
   </div></section>
 
   <section class="step act" id="act" data-ch="4"><div class="copy">
     <p class="kicker">4 · Who should act</p>
-    <h2>Two stakeholders, one rule, three numbers.</h2>
+    <h2>Two stakeholders, three numbers, one backstop rule.</h2>
     <ul class="ruled">
-      <li><b>NIST</b> · Adopt a daily EPSS <span data-fill="t_pct">5%</span> re-check that moves any CVE without CPE into the KEV queue under the existing one-business-day goal. Pass through CPE that CNAs already supply, and assign provisional CPE where the vendor and product exactly match the CPE dictionary. Publish three metrics quarterly.</li>
+      <li><b>NIST</b> · Pass through CPE that CNAs already supply, and assign provisional CPE where the vendor and product exactly match the CPE dictionary. Publish three metrics quarterly. As a backstop, adopt a daily EPSS <span data-fill="t_pct">5%</span> re-check that moves any CVE without CPE into the KEV queue under the existing one-business-day goal.</li>
       <li><b>Congress</b> · Commerce-Justice-Science report language directing NIST to publish the metrics, and the metrics as the yardstick for the GAO review requested in June 2025. No new money.</li>
     </ul>
     <h3>Three quarterly metrics</h3>
     <ol class="ruled">
       <li>Pre-KEV readiness: this window, <span data-fill="ready">9</span> of <span data-fill="ready_of">35</span> (KEV goal: <span data-fill="goal">43 of 45</span>).</li>
-      <li>CPE coverage by publication month.</li>
+      <li>CPE coverage at 30 and 60 days from publication, by month.</li>
       <li>Re-queues and their hit rate.</li>
     </ol>
     <p class="src" style="margin-top:14px">NVD API 2.0, CISA KEV, FIRST EPSS, Commerce OIG-26-020-I; pulled <span data-fill="pulled">Dec 7, 2026</span>. Each dot is one CVE; its place inside a tower is arbitrary. <a href="scorecard.html">Definitions, sources and a citation are on the scorecard.</a></p>
@@ -168,6 +168,6 @@
 </main>
 
 <script src="cost.js"></script>
-<script type="module" src="story.js?v=2026-12-07"></script>
+<script type="module" src="story.js?v=2026-12-07b"></script>
 </body>
 </html>
