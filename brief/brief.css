@@ -10,3 +10,5 @@ table { border-collapse: collapse; font-size: 9.5pt; margin: 2pt 0 6pt; } th, td
 hr { border: 0; border-top: 0.5pt solid #999; margin: 8pt 0 4pt; }
 hr ~ h3, hr ~ ol { font-size: 8.5pt; } code { font-size: 90%; }
 h2, h3 { break-after: avoid; } table, img, blockquote { break-inside: avoid; }
+/* Keep Figure 1 and its caption on one page. */
+p:has(> img) { break-after: avoid; break-inside: avoid; } p:has(> img) + blockquote { break-before: avoid; }
